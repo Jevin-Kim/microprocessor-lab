@@ -1,0 +1,20 @@
+
+1. 강의계획서 리뷰
+
+2. 실험실 안전교육 (9월 14일까지 이수)
+
+3. 관련 인터넷 사이트
+
+	- https://arm.com/
+
+	- https://developer.arm.com/
+
+	- https://keil.arm.com/
+	
+	- https://nxp.com/
+
+4. 개발환경 소개 (S32K144 EVB + S32K144EVB EDU KIT + Keil MDK v6)
+
+5. 임베디드 C 관련 주요 내용 정리
+
+6. 마이크로프로세서 기초 용어 정리

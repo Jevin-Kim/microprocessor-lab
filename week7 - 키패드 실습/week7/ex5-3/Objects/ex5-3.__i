@@ -1,0 +1,10 @@
+-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c
+-fno-rtti -funsigned-char -fshort-enums -fshort-wchar
+-D__EVAL -gdwarf-3 -O1 -ffunction-sections -Weverything -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./RTE/Device/S32K144WAxxxLFx
+-I./RTE/Device/S32K144WAxxxLFx
+-I./RTE/_Target_1
+-IC:/Users/User/AppData/Local/Arm/Packs/ARM/CMSIS/6.2.0/CMSIS/Core/Include
+-IC:/Users/User/AppData/Local/Arm/Packs/Keil/S32_SDK_DFP/1.5.1/platform/devices
+-IC:/Users/User/AppData/Local/Arm/Packs/Keil/S32_SDK_DFP/1.5.1/platform/devices/common
+-D__UVISION_VERSION="533" -D_RTE_ -DCPU_S32K144W -D_RTE_
+-o ./objects/ex5-3.o -MD "ex5-3.c"

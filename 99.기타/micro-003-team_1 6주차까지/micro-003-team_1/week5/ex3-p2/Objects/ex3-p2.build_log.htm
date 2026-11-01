@@ -1,0 +1,154 @@
+<html>
+<body>
+<pre>
+<h1>�Vision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: ��Vision V5.33.0.0
+Copyright (C) 2020 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: a A, A, LIC=----
+ 
+Tool Versions:
+Toolchain:       MDK-Lite  Version: 5.33.0.0
+Toolchain Path:  C:\Keil_v5\ARM\ARMCLANG\Bin
+C Compiler:      ArmClang.exe V6.15
+Assembler:       Armasm.exe V6.15
+Linker/Locator:  ArmLink.exe V6.15
+Library Manager: ArmAr.exe V6.15
+Hex Converter:   FromElf.exe V6.15
+CPU DLL:         SARMCM3.DLL V5.33.0.0
+Dialog DLL:      DCM.DLL V1.17.3.0
+Target DLL:      PEMicro\Pemicro_ArmCortexInterface.dll V1.3.0.0
+Dialog DLL:      TCM.DLL V1.48.0.0
+ 
+<h2>Project:</h2>
+D:\micro-003-team_1\week5\ex3-p2\ex3-p2.uvprojx
+Project File Date:  09/29/2026
+
+<h2>Output:</h2>
+*** Using Compiler 'V6.15', folder: 'C:\Keil_v5\ARM\ARMCLANG\Bin'
+Rebuild target 'Target 1'
+compiling system_S32K144.c...
+compiling startup.c...
+clocks_and_modes.c(101): warning: binary integer literals are a GNU extension [-Wgnu-binary-literal]
+    |SCG_RCCR_DIVCORE(0b01)      /* DIVCORE=1, div. by 2: Core clock = 160/2 MHz = 80 MHz               */
+                      ^
+clocks_and_modes.c(102): warning: binary integer literals are a GNU extension [-Wgnu-binary-literal]
+    |SCG_RCCR_DIVBUS(0b01)       /* DIVBUS=1, div. by 2: bus clock = 40 MHz                                     */
+                     ^
+clocks_and_modes.c(103): warning: binary integer literals are a GNU extension [-Wgnu-binary-literal]
+    |SCG_RCCR_DIVSLOW(0b10);     /* DIVSLOW=2, div. by 2: SCG slow, flash clock= 26 2/3 MHz     */
+                      ^
+3 warnings generated.
+compiling clocks_and_modes.c...
+ex3-p2.c(11): warning: no previous extern declaration for non-static variable 'lpit0_ch0_flag_counter' [-Wmissing-variable-declarations]
+int lpit0_ch0_flag_counter = 0; /* LPIT0 timeout counter */
+    ^
+ex3-p2.c(11): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+int lpit0_ch0_flag_counter = 0; /* LPIT0 timeout counter */
+^
+ex3-p2.c(12): warning: no previous extern declaration for non-static variable 'cnt' [-Wmissing-variable-declarations]
+int cnt = 0;    //PUSH <B9><F6>ư ī<BF><EE>Ʈ 
+    ^
+ex3-p2.c(12): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+int cnt = 0;    //PUSH <B9><F6>ư ī<BF><EE>Ʈ 
+^
+ex3-p2.c(13): warning: no previous prototype for function 'PORT_init' [-Wmissing-prototypes]
+void PORT_init(void) {  //<C6><F7>Ʈ <C3>ʱ<E2>ȭ 
+     ^
+ex3-p2.c(13): note: declare 'static' if the function is not intended to be used outside of this translation unit
+void PORT_init(void) {  //<C6><F7>Ʈ <C3>ʱ<E2>ȭ 
+^
+static 
+ex3-p2.c(36): warning: no previous prototype for function 'WDOG_disable' [-Wmissing-prototypes]
+void WDOG_disable (void)
+     ^
+ex3-p2.c(36): note: declare 'static' if the function is not intended to be used outside of this translation unit
+void WDOG_disable (void)
+^
+static 
+ex3-p2.c(43): warning: no previous prototype for function 'LPIT0_init' [-Wmissing-prototypes]
+void LPIT0_init (uint32_t delay)
+     ^
+ex3-p2.c(43): note: declare 'static' if the function is not intended to be used outside of this translation unit
+void LPIT0_init (uint32_t delay)
+^
+static 
+ex3-p2.c(77): warning: implicit conversion changes signedness: 'volatile int' to 'uint32_t' (aka 'unsigned int') [-Wsign-conversion]
+  LPIT0_init(ms);       /* Initialize PIT0 for 1 second timeout  */
+  ~~~~~~~~~~ ^~
+ex3-p2.c(75): warning: no previous prototype for function 'delay_ms' [-Wmissing-prototypes]
+void delay_ms (volatile int ms)
+     ^
+ex3-p2.c(75): note: declare 'static' if the function is not intended to be used outside of this translation unit
+void delay_ms (volatile int ms)
+^
+static 
+ex3-p2.c(83): warning: no previous prototype for function 'fun_flash_LED' [-Wmissing-prototypes]
+void fun_flash_LED(int ms, int LED_pin){ //ms<C3><CA> <B5><BF><BE><C8> LED_pin<B8><A6>dmf <C1><A1><B8><EA><BD><C3>Ű<B4><C2> <B1><E2><B4><C9> <C7>Լ<F6>
+     ^
+ex3-p2.c(83): note: declare 'static' if the function is not intended to be used outside of this translation unit
+void fun_flash_LED(int ms, int LED_pin){ //ms<C3><CA> <B5><BF><BE><C8> LED_pin<B8><A6>dmf <C1><A1><B8><EA><BD><C3>Ű<B4><C2> <B1><E2><B4><C9> <C7>Լ<F6>
+^
+static 
+ex3-p2.c(89): warning: no previous prototype for function 'fun_Detective_Switch' [-Wmissing-prototypes]
+int fun_Detective_Switch(int SW_pin) { 
+    ^
+ex3-p2.c(89): note: declare 'static' if the function is not intended to be used outside of this translation unit
+int fun_Detective_Switch(int SW_pin) { 
+^
+static 
+ex3-p2.c(103): warning: no previous prototype for function 'tf_holsu' [-Wmissing-prototypes]
+int tf_holsu (int n1,int n2,int n3,int n4, int n5) {
+    ^
+ex3-p2.c(103): note: declare 'static' if the function is not intended to be used outside of this translation unit
+int tf_holsu (int n1,int n2,int n3,int n4, int n5) {
+^
+static 
+ex3-p2.c(137): warning: no newline at end of file [-Wnewline-eof]
+}
+ ^
+ex3-p2.c(136): warning: 'return' will never be executed [-Wunreachable-code-return]
+    return 0;
+           ^
+12 warnings generated.
+compiling ex3-p2.c...
+assembling startup_S32K144.S...
+linking...
+Program Size: Code=1056 RO-data=592 RW-data=0 ZI-data=3076  
+".\Objects\ex3-p2.axf" - 0 Error(s), 15 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                https://www.keil.com/pack/ARM.CMSIS.6.2.0.pack
+                ARM.CMSIS.6.2.0
+                CMSIS (Common Microcontroller Software Interface Standard)
+   * Component: CORE Version: 6.1.1
+
+Package Vendor: Keil
+                https://www.keil.com/pack/Keil.S32_SDK_DFP.1.5.1.pack
+                Keil.S32_SDK_DFP.1.5.1
+                NXP S32 SDK S32K14x Device Support
+   * Component: Startup Version: 2.0.0
+
+<h2>Collection of Component include folders:</h2>
+  .\RTE\Device\S32K144HAxxxLHx
+  .\RTE\_Target_1
+  C:\Users\User\AppData\Local\Arm\Packs\ARM\CMSIS\6.2.0\CMSIS\Core\Include
+  C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices
+  C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices\common
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE:6.1.1
+
+   * Component: Keil::Device:Startup:2.0.0
+      Source file:   platform\devices\S32K144\startup\armc\startup_S32K144.S
+      Source file:   platform\devices\S32K144\startup\system_S32K144.c
+      Include file:  platform\devices\device_registers.h
+      Include file:  platform\devices\S32K144\startup\system_S32K144.h
+      Source file:   platform\devices\startup.c
+Build Time Elapsed:  00:00:01
+</pre>
+</body>
+</html>
