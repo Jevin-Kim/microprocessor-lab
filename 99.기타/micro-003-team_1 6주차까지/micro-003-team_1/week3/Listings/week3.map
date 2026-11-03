@@ -1,0 +1,362 @@
+Component: ARM Compiler 6.15 Tool: armlink [5dd79300]
+
+==============================================================================
+
+Section Cross References
+
+    startup.o(.text.init_data_bss) refers to startup_s32k144.o(.text) for __VECTOR_ROM
+    startup.o(.ARM.exidx.text.init_data_bss) refers to startup.o(.text.init_data_bss) for [Anonymous Symbol]
+    startup_s32k144.o(.text) refers to startup_s32k144.o(FlashConfig) for FlashConfig
+    startup_s32k144.o(.text) refers to startup_s32k144.o(RESET) for __Vectors
+    startup_s32k144.o(.text) refers to system_s32k144.o(.text.SystemInit) for SystemInit
+    startup_s32k144.o(.text) refers to startup.o(.text.init_data_bss) for init_data_bss
+    startup_s32k144.o(.text) refers to test_led_both.o(mycode) for __main
+    startup_s32k144.o(RESET) refers to startup_s32k144.o(.text) for Reset_Handler
+    system_s32k144.o(.ARM.exidx.text.SystemInit) refers to system_s32k144.o(.text.SystemInit) for [Anonymous Symbol]
+    system_s32k144.o(.text.SystemCoreClockUpdate) refers to system_s32k144.o(.data.SystemCoreClock) for SystemCoreClock
+    system_s32k144.o(.ARM.exidx.text.SystemCoreClockUpdate) refers to system_s32k144.o(.text.SystemCoreClockUpdate) for [Anonymous Symbol]
+    system_s32k144.o(.ARM.exidx.text.SystemSoftwareReset) refers to system_s32k144.o(.text.SystemSoftwareReset) for [Anonymous Symbol]
+
+
+==============================================================================
+
+Removing Unused input sections from the image.
+
+    Removing startup.o(.text), (0 bytes).
+    Removing startup.o(.ARM.exidx.text.init_data_bss), (8 bytes).
+    Removing system_s32k144.o(.text), (0 bytes).
+    Removing system_s32k144.o(.ARM.exidx.text.SystemInit), (8 bytes).
+    Removing system_s32k144.o(.text.SystemCoreClockUpdate), (156 bytes).
+    Removing system_s32k144.o(.ARM.exidx.text.SystemCoreClockUpdate), (8 bytes).
+    Removing system_s32k144.o(.text.SystemSoftwareReset), (32 bytes).
+    Removing system_s32k144.o(.ARM.exidx.text.SystemSoftwareReset), (8 bytes).
+    Removing system_s32k144.o(.data.SystemCoreClock), (4 bytes).
+
+9 unused section(s) (total 224 bytes) removed from the image.
+
+==============================================================================
+
+Image Symbol Table
+
+    Local Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    RTE\Device\S32K144HAxxxLHx\startup_S32K144.S 0x00000000   Number         0  startup_s32k144.o ABSOLUTE
+    startup.c                                0x00000000   Number         0  startup.o ABSOLUTE
+    system_S32K144.c                         0x00000000   Number         0  system_s32k144.o ABSOLUTE
+    test_led_both.s                          0x00000000   Number         0  test_led_both.o ABSOLUTE
+    RESET                                    0x00000000   Section      560  startup_s32k144.o(RESET)
+    FlashConfig                              0x00000400   Section       16  startup_s32k144.o(FlashConfig)
+    .text                                    0x00000410   Section      156  startup_s32k144.o(.text)
+    $v0                                      0x00000464   Number         0  startup_s32k144.o(.text)
+    [Anonymous Symbol]                       0x000004ac   Section        0  system_s32k144.o(.text.SystemInit)
+    [Anonymous Symbol]                       0x000004ec   Section        0  startup.o(.text.init_data_bss)
+    $v0                                      0x0000053c   Number         0  test_led_both.o(mycode)
+    mycode                                   0x0000053c   Section      112  test_led_both.o(mycode)
+
+    Global Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    BuildAttributes$$THM_ISAv4$E$P$D$K$B$S$7EM$VFPi3$EXTD16$VFPS$VFMA$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$~IW$USESV6$~STKCKD$USESV7$~SHL$OTIME$EBA8$STANDARDLIB$REQ8$PRES8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$RW_m_code$$Length                 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$RW_m_data$$Length                 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$VECTOR_RAM$$Length                0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$VECTOR_ROM$$Base                  0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    __Vectors                                0x00000000   Data           4  startup_s32k144.o(RESET)
+    Image$$VECTOR_ROM$$Length                0x00000230   Number         0  anon$$obj.o ABSOLUTE
+    Image$$VECTOR_ROM$$Limit                 0x00000230   Number         0  anon$$obj.o ABSOLUTE
+    Image$$ER_m_text_const$$Base             0x00000410   Number         0  anon$$obj.o ABSOLUTE
+    Image$$ER_m_text_const$$Limit            0x00000410   Number         0  anon$$obj.o ABSOLUTE
+    __RAM_VECTOR_TABLE_SIZE                  0x00000410   Data           4  startup_s32k144.o(.text)
+    __VECTOR_RAM                             0x00000414   Data           4  startup_s32k144.o(.text)
+    __VECTOR_ROM                             0x00000418   Data           4  startup_s32k144.o(.text)
+    __VECTOR_ROM_START                       0x0000041c   Data           4  startup_s32k144.o(.text)
+    __VECTOR_ROM_END                         0x00000420   Data           4  startup_s32k144.o(.text)
+    __CODE_ROM                               0x00000424   Data           4  startup_s32k144.o(.text)
+    __CODE_END                               0x00000428   Data           4  startup_s32k144.o(.text)
+    __CODE_RAM                               0x0000042c   Data           4  startup_s32k144.o(.text)
+    __CODE_RAM_START                         0x00000430   Data           4  startup_s32k144.o(.text)
+    __CODE_RAM_END                           0x00000434   Data           4  startup_s32k144.o(.text)
+    __BSS_START                              0x00000438   Data           4  startup_s32k144.o(.text)
+    __BSS_END                                0x0000043c   Data           4  startup_s32k144.o(.text)
+    __DATA_RAM                               0x00000440   Data           4  startup_s32k144.o(.text)
+    __DATA_RAM_START                         0x00000444   Data           4  startup_s32k144.o(.text)
+    __DATA_RAM_END                           0x00000448   Data           4  startup_s32k144.o(.text)
+    __DATA_ROM                               0x0000044c   Data           4  startup_s32k144.o(.text)
+    __DATA_END                               0x00000450   Data           4  startup_s32k144.o(.text)
+    __CUSTOM_SECTION_START                   0x00000454   Data           4  startup_s32k144.o(.text)
+    __CUSTOM_SECTION_END                     0x00000458   Data           4  startup_s32k144.o(.text)
+    __RAM_START                              0x0000045c   Data           4  startup_s32k144.o(.text)
+    __RAM_END                                0x00000460   Data           4  startup_s32k144.o(.text)
+    Reset_Handler                            0x00000465   Thumb Code    28  startup_s32k144.o(.text)
+    NMI_Handler                              0x00000481   Thumb Code     2  startup_s32k144.o(.text)
+    HardFault_Handler                        0x00000483   Thumb Code     2  startup_s32k144.o(.text)
+    MemManage_Handler                        0x00000485   Thumb Code     2  startup_s32k144.o(.text)
+    BusFault_Handler                         0x00000487   Thumb Code     2  startup_s32k144.o(.text)
+    UsageFault_Handler                       0x00000489   Thumb Code     2  startup_s32k144.o(.text)
+    SVC_Handler                              0x0000048b   Thumb Code     2  startup_s32k144.o(.text)
+    DebugMon_Handler                         0x0000048d   Thumb Code     2  startup_s32k144.o(.text)
+    PendSV_Handler                           0x0000048f   Thumb Code     2  startup_s32k144.o(.text)
+    SysTick_Handler                          0x00000491   Thumb Code     2  startup_s32k144.o(.text)
+    DefaultISR                               0x00000493   Thumb Code     2  startup_s32k144.o(.text)
+    ADC0_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    ADC1_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    CAN0_Error_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    CAN0_ORed_0_15_MB_IRQHandler             0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    CAN0_ORed_16_31_MB_IRQHandler            0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    CAN0_ORed_IRQHandler                     0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    CAN0_Wake_Up_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    CAN1_Error_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    CAN1_ORed_0_15_MB_IRQHandler             0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    CAN1_ORed_IRQHandler                     0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    CAN2_Error_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    CAN2_ORed_0_15_MB_IRQHandler             0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    CAN2_ORed_IRQHandler                     0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    CMP0_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA0_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA10_IRQHandler                         0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA11_IRQHandler                         0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA12_IRQHandler                         0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA13_IRQHandler                         0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA14_IRQHandler                         0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA15_IRQHandler                         0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA1_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA2_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA3_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA4_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA5_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA6_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA7_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA8_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA9_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    DMA_Error_IRQHandler                     0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    ERM_double_fault_IRQHandler              0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    ERM_single_fault_IRQHandler              0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FLEXIO_IRQHandler                        0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTFC_Fault_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTFC_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM0_Ch0_Ch1_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM0_Ch2_Ch3_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM0_Ch4_Ch5_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM0_Ch6_Ch7_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM0_Fault_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM0_Ovf_Reload_IRQHandler               0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM1_Ch0_Ch1_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM1_Ch2_Ch3_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM1_Ch4_Ch5_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM1_Ch6_Ch7_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM1_Fault_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM1_Ovf_Reload_IRQHandler               0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM2_Ch0_Ch1_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM2_Ch2_Ch3_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM2_Ch4_Ch5_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM2_Ch6_Ch7_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM2_Fault_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM2_Ovf_Reload_IRQHandler               0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM3_Ch0_Ch1_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM3_Ch2_Ch3_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM3_Ch4_Ch5_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM3_Ch6_Ch7_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM3_Fault_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    FTM3_Ovf_Reload_IRQHandler               0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    LPI2C0_Master_IRQHandler                 0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    LPI2C0_Slave_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    LPIT0_Ch0_IRQHandler                     0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    LPIT0_Ch1_IRQHandler                     0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    LPIT0_Ch2_IRQHandler                     0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    LPIT0_Ch3_IRQHandler                     0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    LPSPI0_IRQHandler                        0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    LPSPI1_IRQHandler                        0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    LPSPI2_IRQHandler                        0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    LPTMR0_IRQHandler                        0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    LPUART0_RxTx_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    LPUART1_RxTx_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    LPUART2_RxTx_IRQHandler                  0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    LVD_LVW_IRQHandler                       0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    MCM_IRQHandler                           0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    PDB0_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    PDB1_IRQHandler                          0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    PORTA_IRQHandler                         0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    PORTB_IRQHandler                         0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    PORTC_IRQHandler                         0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    PORTD_IRQHandler                         0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    PORTE_IRQHandler                         0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    RCM_IRQHandler                           0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    RTC_IRQHandler                           0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    RTC_Seconds_IRQHandler                   0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Read_Collision_IRQHandler                0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved100_IRQHandler                   0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved103_IRQHandler                   0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved105_IRQHandler                   0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved106_IRQHandler                   0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved107_IRQHandler                   0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved110_IRQHandler                   0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved112_IRQHandler                   0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved113_IRQHandler                   0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved114_IRQHandler                   0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved45_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved46_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved48_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved50_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved52_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved53_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved54_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved58_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved59_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved69_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved70_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved71_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved72_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved81_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved82_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved83_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved86_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved87_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved88_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved89_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved90_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved91_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved92_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved93_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    Reserved99_IRQHandler                    0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    SCG_IRQHandler                           0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    SWI_IRQHandler                           0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    WDOG_EWM_IRQHandler                      0x00000495   Thumb Code     0  startup_s32k144.o(.text)
+    SystemInit                               0x000004ad   Thumb Code    64  system_s32k144.o(.text.SystemInit)
+    init_data_bss                            0x000004ed   Thumb Code    80  startup.o(.text.init_data_bss)
+    __main                                   0x0000053d   Thumb Code     0  test_led_both.o(mycode)
+    Image$$ER_m_text$$Limit                  0x000005ac   Number         0  anon$$obj.o ABSOLUTE
+    Image$$VECTOR_RAM$$Base                  0x1fff8000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$RW_m_code$$Base                   0x1fff8400   Number         0  anon$$obj.o ABSOLUTE
+    Image$$RW_m_code$$Limit                  0x1fff8400   Number         0  anon$$obj.o ABSOLUTE
+    Image$$RW_m_data$$Base                   0x1fff8400   Number         0  anon$$obj.o ABSOLUTE
+    Image$$RW_m_data$$Limit                  0x1fff8400   Number         0  anon$$obj.o ABSOLUTE
+    Image$$RW_m_custom_section$$Base         0x20000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$RW_m_custom_section$$Limit        0x20000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$RW_m_data_2$$ZI$$Base             0x20000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$RW_m_data_2$$ZI$$Limit            0x20000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$ARM_LIB_STACK$$Limit              0x20006c00   Number         0  anon$$obj.o ABSOLUTE
+    Image$$ARM_LIB_STACK$$ZI$$Limit          0x20007000   Number         0  anon$$obj.o ABSOLUTE
+
+
+
+==============================================================================
+
+Memory Map of the image
+
+  Image Entry point : 0x0000053d
+
+  Load Region LR_m_text (Base: 0x00000000, Size: 0x000005ac, Max: 0x00080000, ABSOLUTE)
+
+    Execution Region VECTOR_ROM (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x00000230, Max: 0x00000400, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x00000000   0x00000000   0x00000230   Data   RO           19    RESET               startup_s32k144.o
+
+
+    Execution Region ER_m_flash_config (Exec base: 0x00000400, Load base: 0x00000400, Size: 0x00000010, Max: 0x00000010, ABSOLUTE, FIXED)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x00000400   0x00000400   0x00000010   Data   RO           20    FlashConfig         startup_s32k144.o
+
+
+    Execution Region ER_m_text_const (Exec base: 0x00000410, Load base: 0x00000410, Size: 0x00000000, Max: 0xffffffff, ABSOLUTE)
+
+    **** No section assigned to this execution region ****
+
+
+    Execution Region ER_m_text (Exec base: 0x00000410, Load base: 0x00000410, Size: 0x0000019c, Max: 0x0007fbf0, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x00000410   0x00000410   0x0000009c   Code   RO           18    .text               startup_s32k144.o
+    0x000004ac   0x000004ac   0x00000040   Code   RO           25    .text.SystemInit    system_s32k144.o
+    0x000004ec   0x000004ec   0x00000050   Code   RO           10    .text.init_data_bss  startup.o
+    0x0000053c   0x0000053c   0x00000070   Code   RO            4  * mycode              test_led_both.o
+
+
+    Execution Region VECTOR_RAM (Exec base: 0x1fff8000, Load base: 0x00000230, Size: 0x00000400, Max: 0x00000400, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x1fff8000        -       0x00000400   Zero   RW            1    VECTOR_RAM.bss      anon$$obj.o
+
+
+    Execution Region RW_m_data (Exec base: 0x1fff8400, Load base: 0x000005ac, Size: 0x00000000, Max: 0xffffffff, ABSOLUTE)
+
+    **** No section assigned to this execution region ****
+
+
+    Execution Region RW_m_code (Exec base: 0x1fff8400, Load base: 0x000005ac, Size: 0x00000000, Max: 0x00007c00, ABSOLUTE)
+
+    **** No section assigned to this execution region ****
+
+
+    Execution Region RW_m_custom_section (Exec base: 0x20000000, Load base: 0x000005ac, Size: 0x00000000, Max: 0xffffffff, ABSOLUTE)
+
+    **** No section assigned to this execution region ****
+
+
+    Execution Region RW_m_data_2 (Exec base: 0x20000000, Load base: 0x000005ac, Size: 0x00000000, Max: 0x00006800, ABSOLUTE)
+
+    **** No section assigned to this execution region ****
+
+
+    Execution Region ARM_LIB_HEAP (Exec base: 0x20000000, Load base: 0x000005ac, Size: 0x00000400, Max: 0x00000400, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000000        -       0x00000400   Zero   RW            2    ARM_LIB_HEAP.bss    anon$$obj.o
+
+
+    Execution Region ARM_LIB_STACK (Exec base: 0x20006c00, Load base: 0x000005ac, Size: 0x00000400, Max: 0x00000400, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20006c00        -       0x00000400   Zero   RW            3    ARM_LIB_STACK.bss   anon$$obj.o
+
+
+==============================================================================
+
+Image component sizes
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+
+        80          0          0          0          0       1064   startup.o
+       156        106        576          0          0        860   startup_s32k144.o
+        64          0          0          0          0       2927   system_s32k144.o
+       112         18          0          0          0        256   test_led_both.o
+
+    ----------------------------------------------------------------------
+       412        124        576          0       3072       5107   Object Totals
+         0          0          0          0       3072          0   (incl. Generated)
+         0          0          0          0          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+         0          0          0          0          0          0   Library Totals
+         0          0          0          0          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+==============================================================================
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
+
+       412        124        576          0       3072       5091   Grand Totals
+       412        124        576          0       3072       5091   ELF Image Totals
+       412        124        576          0          0          0   ROM Totals
+
+==============================================================================
+
+    Total RO  Size (Code + RO Data)                  988 (   0.96kB)
+    Total RW  Size (RW Data + ZI Data)              3072 (   3.00kB)
+    Total ROM Size (Code + RO Data + RW Data)        988 (   0.96kB)
+
+==============================================================================
+

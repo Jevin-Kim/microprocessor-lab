@@ -1,0 +1,194 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: •ÏVision V5.33.0.0
+Copyright (C) 2020 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: a A, A, LIC=----
+ 
+Tool Versions:
+Toolchain:       MDK-Lite  Version: 5.33.0.0
+Toolchain Path:  C:\Keil_v5\ARM\ARMCLANG\Bin
+C Compiler:      ArmClang.exe V6.15
+Assembler:       Armasm.exe V6.15
+Linker/Locator:  ArmLink.exe V6.15
+Library Manager: ArmAr.exe V6.15
+Hex Converter:   FromElf.exe V6.15
+CPU DLL:         SARMCM3.DLL V5.33.0.0
+Dialog DLL:      DCM.DLL V1.17.3.0
+Target DLL:      PEMicro\Pemicro_ArmCortexInterface.dll V1.3.0.0
+Dialog DLL:      TCM.DLL V1.48.0.0
+ 
+<h2>Project:</h2>
+D:\micro-003-team_1\week7\ex5-4\ex4-4.uvprojx
+Project File Date:  10/13/2026
+
+<h2>Output:</h2>
+*** Using Compiler 'V6.15', folder: 'C:\Keil_v5\ARM\ARMCLANG\Bin'
+Build target 'Target 1'
+ex5-4.c(11): warning: no previous extern declaration for non-static variable 'lpit0_ch0_flag_counter' [-Wmissing-variable-declarations]
+uint32_t lpit0_ch0_flag_counter = 0;  /* LPIT0 timeout counter */
+         ^
+ex5-4.c(11): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+uint32_t lpit0_ch0_flag_counter = 0;  /* LPIT0 timeout counter */
+^
+ex5-4.c(13): warning: no previous extern declaration for non-static variable 'FND_DATA' [-Wmissing-variable-declarations]
+uint32_t FND_DATA[10] = {0x7E, 0x0C, 0xB6, 0x9E, 0xCC, 0xDA, 0xFA, 0x4E, 0xFE, 0xCE};
+         ^
+ex5-4.c(13): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+uint32_t FND_DATA[10] = {0x7E, 0x0C, 0xB6, 0x9E, 0xCC, 0xDA, 0xFA, 0x4E, 0xFE, 0xCE};
+^
+ex5-4.c(14): warning: no previous extern declaration for non-static variable 'FND_SEL' [-Wmissing-variable-declarations]
+uint32_t FND_SEL[4] = {0x0100, 0x0200, 0x0400, 0x0800};
+         ^
+ex5-4.c(14): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+uint32_t FND_SEL[4] = {0x0100, 0x0200, 0x0400, 0x0800};
+^
+ex5-4.c(16): warning: no previous extern declaration for non-static variable 'j' [-Wmissing-variable-declarations]
+uint32_t j = 0; /* FND select pin index */
+         ^
+ex5-4.c(16): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+uint32_t j = 0; /* FND select pin index */
+^
+ex5-4.c(20): warning: no previous extern declaration for non-static variable 'Dtime' [-Wmissing-variable-declarations]
+uint32_t Dtime = 0; /* Delay Time Setting Variable */
+         ^
+ex5-4.c(20): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+uint32_t Dtime = 0; /* Delay Time Setting Variable */
+^
+ex5-4.c(32): warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+   PTE->PDDR &= ~(1<<0);  /* Port E0: Data Direction= input (default) */
+             ~~ ^~~~~~~
+ex5-4.c(33): warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+   PTE->PDDR &= ~(1<<1);  /* Port E1: Data Direction= input (default) */
+             ~~ ^~~~~~~
+ex5-4.c(34): warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+   PTE->PDDR &= ~(1<<2);  /* Port E2: Data Direction= input (default) */
+             ~~ ^~~~~~~
+ex5-4.c(35): warning: implicit conversion changes signedness: 'int' to 'unsigned int' [-Wsign-conversion]
+   PTE->PDDR &= ~(1<<3);  /* Port E3: Data Direction= input (default) */
+             ~~ ^~~~~~~
+ex5-4.c(23): warning: no previous prototype for function 'PORT_init' [-Wmissing-prototypes]
+void PORT_init(void)
+     ^
+ex5-4.c(23): note: declare 'static' if the function is not intended to be used outside of this translation unit
+void PORT_init(void)
+^
+static 
+ex5-4.c(84): warning: no previous prototype for function 'WDOG_disable' [-Wmissing-prototypes]
+void WDOG_disable(void)
+     ^
+ex5-4.c(84): note: declare 'static' if the function is not intended to be used outside of this translation unit
+void WDOG_disable(void)
+^
+static 
+ex5-4.c(91): warning: no previous prototype for function 'LPIT0_init' [-Wmissing-prototypes]
+void LPIT0_init(uint32_t delay)
+     ^
+ex5-4.c(91): note: declare 'static' if the function is not intended to be used outside of this translation unit
+void LPIT0_init(uint32_t delay)
+^
+static 
+ex5-4.c(121): warning: no previous prototype for function 'delay_us' [-Wmissing-prototypes]
+void delay_us(uint32_t us)
+     ^
+ex5-4.c(121): note: declare 'static' if the function is not intended to be used outside of this translation unit
+void delay_us(uint32_t us)
+^
+static 
+ex5-4.c(130): warning: no previous prototype for function 'Seg_out' [-Wmissing-prototypes]
+void Seg_out(uint32_t number)
+     ^
+ex5-4.c(130): note: declare 'static' if the function is not intended to be used outside of this translation unit
+void Seg_out(uint32_t number)
+^
+static 
+ex5-4.c(173): warning: no previous prototype for function 'KeyScan' [-Wmissing-prototypes]
+uint32_t KeyScan(void)
+         ^
+ex5-4.c(173): note: declare 'static' if the function is not intended to be used outside of this translation unit
+uint32_t KeyScan(void)
+^
+static 
+ex5-4.c(205): warning: no previous prototype for function 'do_malrodi' [-Wmissing-prototypes]
+int do_malrodi(void)
+    ^
+ex5-4.c(205): note: declare 'static' if the function is not intended to be used outside of this translation unit
+int do_malrodi(void)
+^
+static 
+ex5-4.c(231): warning: implicit conversion changes signedness: 'uint32_t' (aka 'unsigned int') to 'int' [-Wsign-conversion]
+       key = KeyScan();
+           ~ ^~~~~~~~~
+ex5-4.c(236): warning: implicit conversion changes signedness: 'int' to 'uint32_t' (aka 'unsigned int') [-Wsign-conversion]
+       Seg_out(desplay_num);
+       ~~~~~~~ ^~~~~~~~~~~
+ex5-4.c(242): warning: no newline at end of file [-Wnewline-eof]
+ }
+  ^
+ex5-4.c(18): warning: no previous extern declaration for non-static variable 'num0' [-Wmissing-variable-declarations]
+uint32_t num0,num1,num2,num3;  /* num is Counting value, num0 is '1', num2 is '10', num2 is '100', num3 is '1000' */
+         ^
+ex5-4.c(18): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+uint32_t num0,num1,num2,num3;  /* num is Counting value, num0 is '1', num2 is '10', num2 is '100', num3 is '1000' */
+^
+ex5-4.c(18): warning: no previous extern declaration for non-static variable 'num1' [-Wmissing-variable-declarations]
+uint32_t num0,num1,num2,num3;  /* num is Counting value, num0 is '1', num2 is '10', num2 is '100', num3 is '1000' */
+              ^
+ex5-4.c(18): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+uint32_t num0,num1,num2,num3;  /* num is Counting value, num0 is '1', num2 is '10', num2 is '100', num3 is '1000' */
+^
+ex5-4.c(18): warning: no previous extern declaration for non-static variable 'num2' [-Wmissing-variable-declarations]
+uint32_t num0,num1,num2,num3;  /* num is Counting value, num0 is '1', num2 is '10', num2 is '100', num3 is '1000' */
+                   ^
+ex5-4.c(18): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+uint32_t num0,num1,num2,num3;  /* num is Counting value, num0 is '1', num2 is '10', num2 is '100', num3 is '1000' */
+^
+ex5-4.c(18): warning: no previous extern declaration for non-static variable 'num3' [-Wmissing-variable-declarations]
+uint32_t num0,num1,num2,num3;  /* num is Counting value, num0 is '1', num2 is '10', num2 is '100', num3 is '1000' */
+                        ^
+ex5-4.c(18): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+uint32_t num0,num1,num2,num3;  /* num is Counting value, num0 is '1', num2 is '10', num2 is '100', num3 is '1000' */
+^
+23 warnings generated.
+compiling ex5-4.c...
+linking...
+Program Size: Code=1756 RO-data=732 RW-data=56 ZI-data=3100  
+".\Objects\ex4-4.axf" - 0 Error(s), 23 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                https://www.keil.com/pack/ARM.CMSIS.6.2.0.pack
+                ARM.CMSIS.6.2.0
+                CMSIS (Common Microcontroller Software Interface Standard)
+   * Component: CORE Version: 6.1.1
+
+Package Vendor: Keil
+                https://www.keil.com/pack/Keil.S32_SDK_DFP.1.5.1.pack
+                Keil.S32_SDK_DFP.1.5.1
+                NXP S32 SDK S32K14x Device Support
+   * Component: Startup Version: 2.0.0
+
+<h2>Collection of Component include folders:</h2>
+  .\RTE\Device\S32K144WAxxxLFx
+  .\RTE\_Target_1
+  C:\Users\User\AppData\Local\Arm\Packs\ARM\CMSIS\6.2.0\CMSIS\Core\Include
+  C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices
+  C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices\common
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE:6.1.1
+
+   * Component: Keil::Device:Startup:2.0.0
+      Include file:  platform\devices\device_registers.h
+      Source file:   platform\devices\startup.c
+      Source file:   platform\devices\S32K144W\startup\system_S32K144W.c
+      Source file:   platform\devices\S32K144W\startup\armc\startup_S32K144W.S
+      Include file:  platform\devices\S32K144W\startup\system_S32K144W.h
+Build Time Elapsed:  00:00:01
+</pre>
+</body>
+</html>
