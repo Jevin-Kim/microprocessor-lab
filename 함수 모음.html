@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>함수 모음</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  font-family: 'Malgun Gothic', '맑은 고딕', 'Segoe UI', sans-serif;
+  max-width: 960px; margin: 0 auto; padding: 32px 24px 80px;
+  line-height: 1.65; color: #1f2328; background: #ffffff;
+}
+h1 { font-size: 1.7em; border-bottom: 3px solid #d1d9e0; padding-bottom: .3em; }
+h2 { font-size: 1.4em; margin-top: 2.2em; border-bottom: 1px solid #d1d9e0; padding-bottom: .25em; }
+h3 { font-size: 1.15em; margin-top: 1.6em; }
+code, pre {
+  font-family: 'Consolas', 'D2Coding', 'Courier New', monospace;
+  font-size: 0.92em;
+}
+:not(pre) > code {
+  background: #eff1f3; padding: .15em .4em; border-radius: 4px;
+}
+pre {
+  background: #f6f8fa; border: 1px solid #d1d9e0; border-radius: 8px;
+  padding: 14px 16px; overflow-x: auto; line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+blockquote {
+  margin: 0 0 1em; padding: .4em 1em; color: #59636e;
+  border-left: 4px solid #d1d9e0; background: #f6f8fa;
+}
+blockquote p { margin: .2em 0; }
+hr { border: none; border-top: 2px solid #d1d9e0; margin: 2em 0; }
+a { color: #0969da; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 12px; }
+@media print { pre { white-space: pre-wrap; word-break: break-all; } }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="week17">함수 모음 — 하드웨어 제어 함수·매크로 치트시트 (week1~7)</h1>
+<blockquote>
+<p>S32K144 + <code>device_registers.h</code> 기준. 오픈북 시험용.
+각 코드 옆에 출처 주차를 표기했다.</p>
+</blockquote>
+<hr />
+<h2 id="_1">목차</h2>
+<ol>
+<li><a href="#1-기본-골격">기본 골격 (main 템플릿)</a> — <code>main()</code></li>
+<li><a href="#2-시스템-클럭--워치독">시스템 클럭 초기화 + 워치독 해제</a> — <code>SOSC_init_8MHz()</code> <code>SPLL_init_160MHz()</code> <code>NormalRUNmode_80MHz()</code> <code>WDOG_disable()</code></li>
+<li><a href="#3-포트-클럭-인에이블-pcc">포트 클럭 인에이블 (PCC)</a> — <code>PCC-&gt;PCCn[...]</code></li>
+<li><a href="#4-gpio-핀-설정">GPIO 핀 설정 (MUX / 방향 / 풀업·풀다운)</a> — <code>PORT_init()</code> <code>PORTx-&gt;PCR[n]</code> <code>PTx-&gt;PDDR</code></li>
+<li><a href="#5-출력--입력-레지스터">출력 제어 (PSOR/PCOR/PTOR) + 입력 읽기 (PDIR)</a> — <code>fun_Detective_Switch()</code></li>
+<li><a href="#6-소자별-극성-표">소자별 애노드/캐소드·액티브 극성 표</a></li>
+<li><a href="#7-led-제어-패턴">LED 제어 패턴</a> — <code>fun_flash_LED()</code></li>
+<li><a href="#8-7-세그먼트-제어">7-세그먼트 제어</a> — <code>num()</code> <code>Seg_out()</code> <code>Seg_out_qudra()</code></li>
+<li><a href="#9-키패드-제어">키패드 제어 (KeyScan)</a> — <code>KeyScan()</code></li>
+<li><a href="#10-딜레이-lpit0">딜레이 (LPIT0)</a> — <code>LPIT0_init()</code> <code>delay_ms()</code> <code>delay_us()</code></li>
+<li><a href="#11-부록-방식-대응표">부록: raw #define 방식 ↔ device_registers.h 대응표</a></li>
+<li><a href="#12-비상용-헤더-없이-gpio-제어">비상용: 헤더 없이 GPIO 제어하기</a></li>
+<li><a href="#13-점검용-하드웨어-즉석-체크-코드">점검용: 하드웨어 즉석 체크 코드</a></li>
+<li><a href="#14-응용-세그먼트-출력-핀-재설정">응용: 세그먼트 출력 핀 재설정 (배열 방식)</a> — <code>FND_DATA[]</code> <code>FND_SEL[]</code></li>
+<li><a href="#15-트러블슈팅-사례">트러블슈팅 사례 (week8 실제 버그 3건)</a></li>
+<li><a href="#16-전역변수-지도">전역변수 지도: 어느 함수가 무엇을 쓰는가</a></li>
+</ol>
+<hr />
+<h2 id="1-main">1. 기본 골격 — <code>main()</code></h2>
+<p>모든 실습 코드의 공통 뼈대 (week5~7):</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"device_registers.h"</span><span class="w">   </span><span class="c1">// 표준 헤더파일 (레지스터 구조체 + 매크로)</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"clocks_and_modes.h"</span><span class="w">   </span><span class="c1">// 클럭/타이머 헤더 (.h와 .c 모두 폴더에 넣어야 함)</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">lpit0_ch0_flag_counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="c1">// LPIT0 타임아웃 카운터 (delay_ms 필수 전역변수)</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">WDOG_disable</span><span class="p">();</span><span class="w">          </span><span class="c1">// 1) 워치독 강제 리셋 방지</span>
+<span class="w">    </span><span class="n">SOSC_init_8MHz</span><span class="p">();</span><span class="w">        </span><span class="c1">// 2) 시스템 클럭 초기화 3종</span>
+<span class="w">    </span><span class="n">SPLL_init_160MHz</span><span class="p">();</span>
+<span class="w">    </span><span class="n">NormalRUNmode_80MHz</span><span class="p">();</span>
+<span class="w">    </span><span class="n">PORT_init</span><span class="p">();</span><span class="w">             </span><span class="c1">// 3) 포트 초기화</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 동작 코드</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<blockquote>
+<p>week3(<code>S32K144.h</code> 직접 사용)와 week4(raw <code>#define</code>)는 헤더만 다르고 레지스터 조작 논리는 동일 → <a href="#11-부록-방식-대응표">부록</a> 참조.</p>
+</blockquote>
+<hr />
+<h2 id="2-sosc_init_8mhz-spll_init_160mhz-normalrunmode_80mhz-wdog_disable">2. 시스템 클럭 + 워치독 — <code>SOSC_init_8MHz()</code> <code>SPLL_init_160MHz()</code> <code>NormalRUNmode_80MHz()</code> <code>WDOG_disable()</code></h2>
+<h3 id="3-clocks_and_modesh-week5">시스템 클럭 초기화 3종 (clocks_and_modes.h, week5~)</h3>
+<div class="highlight"><pre><span></span><code><span class="n">SOSC_init_8MHz</span><span class="p">();</span><span class="w">        </span><span class="c1">// 외부 오실레이터 8MHz</span>
+<span class="n">SPLL_init_160MHz</span><span class="p">();</span><span class="w">      </span><span class="c1">// SPLL 160MHz (8MHz SOSC 기반)</span>
+<span class="n">NormalRUNmode_80MHz</span><span class="p">();</span><span class="w">   </span><span class="c1">// sysclk/core 80MHz, bus 40MHz, flash 20MHz</span>
+</code></pre></div>
+
+<h3 id="_2">워치독 해제 (전 주차 공통, 값 통째로 암기)</h3>
+<blockquote>
+<p>필요 전역변수: 없음</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">WDOG_disable</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">WDOG</span><span class="o">-&gt;</span><span class="n">CNT</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mh">0xD928C520</span><span class="p">;</span><span class="w">   </span><span class="c1">// Unlock watchdog</span>
+<span class="w">    </span><span class="n">WDOG</span><span class="o">-&gt;</span><span class="n">TOVAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0000FFFF</span><span class="p">;</span><span class="w">   </span><span class="c1">// Maximum timeout value</span>
+<span class="w">    </span><span class="n">WDOG</span><span class="o">-&gt;</span><span class="n">CS</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00002100</span><span class="p">;</span><span class="w">   </span><span class="c1">// Disable watchdog</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr />
+<h2 id="3-pcc-pcc-pccn">3. 포트 클럭 인에이블 (PCC) — <code>PCC-&gt;PCCn[...]</code></h2>
+<p>포트를 쓰기 전 <strong>반드시</strong> 해당 포트에 클럭 공급:</p>
+<div class="highlight"><pre><span></span><code><span class="n">PCC</span><span class="o">-&gt;</span><span class="n">PCCn</span><span class="p">[</span><span class="n">PCC_PORTD_INDEX</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PCC_PCCn_CGC_MASK</span><span class="p">;</span><span class="w">  </span><span class="c1">// PORT D 클럭 인에이블</span>
+<span class="n">PCC</span><span class="o">-&gt;</span><span class="n">PCCn</span><span class="p">[</span><span class="n">PCC_PORTE_INDEX</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PCC_PCCn_CGC_MASK</span><span class="p">;</span><span class="w">  </span><span class="c1">// PORT E 클럭 인에이블 (키패드)</span>
+</code></pre></div>
+
+<ul>
+<li>인덱스: <code>PCC_PORTA_INDEX</code> ~ <code>PCC_PORTE_INDEX</code></li>
+<li>LPIT 타이머용 클럭 (딜레이 함수 내부):</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">PCC</span><span class="o">-&gt;</span><span class="n">PCCn</span><span class="p">[</span><span class="n">PCC_LPIT_INDEX</span><span class="p">]</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">PCC_PCCn_PCS</span><span class="p">(</span><span class="mi">6</span><span class="p">);</span><span class="w">     </span><span class="c1">// Clock Src = 6 (SPLL2_DIV2_CLK)</span>
+<span class="n">PCC</span><span class="o">-&gt;</span><span class="n">PCCn</span><span class="p">[</span><span class="n">PCC_LPIT_INDEX</span><span class="p">]</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="n">PCC_PCCn_CGC_MASK</span><span class="p">;</span><span class="w">   </span><span class="c1">// LPIT0 레지스터에 클럭 공급</span>
+</code></pre></div>
+
+<hr />
+<h2 id="4-gpio-port_init-portx-pcrn-ptx-pddr">4. GPIO 핀 설정 — <code>PORT_init()</code> <code>PORTx-&gt;PCR[n]</code> <code>PTx-&gt;PDDR</code></h2>
+<h3 id="4-1-mux-gpio-pcr">4-1. MUX 설정 (GPIO 모드로) — PCR 레지스터</h3>
+<div class="highlight"><pre><span></span><code><span class="n">PORTD</span><span class="o">-&gt;</span><span class="n">PCR</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PORT_PCR_MUX</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">   </span><span class="c1">// Port Dn: MUX = 1 → GPIO 모드</span>
+</code></pre></div>
+
+<h3 id="4-2-pddr">4-2. 방향 설정 — PDDR 레지스터</h3>
+<div class="highlight"><pre><span></span><code><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PDDR</span><span class="w"> </span><span class="o">|=</span><span class="w">  </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w">    </span><span class="c1">// 출력(output)으로 설정  ← 1을 쓴다</span>
+<span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PDDR</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w">    </span><span class="c1">// 입력(input)으로 설정   ← 0을 쓴다</span>
+</code></pre></div>
+
+<p>여러 핀 한 줄에: <code>PTD-&gt;PDDR |= 1&lt;&lt;1 | 1&lt;&lt;2 | 1&lt;&lt;3;</code> (week6)</p>
+<h3 id="4-3-week7">4-3. 입력 핀 풀다운 + 필터 (키패드 행 입력용, week7)</h3>
+<div class="highlight"><pre><span></span><code><span class="n">PORTE</span><span class="o">-&gt;</span><span class="n">PCR</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PORT_PCR_MUX</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">PORT_PCR_PFE</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">PORT_PCR_PE</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">PORT_PCR_PS</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="c1">//              GPIO 모드          | 입력 필터 활성화   | 풀 저항 활성화  | PS(0)=풀다운 (PS(1)=풀업)</span>
+</code></pre></div>
+
+<h3 id="4-4-week5-led">4-4. 포트 초기화 종합 예시 (week5, 스위치 입력 + LED 출력)</h3>
+<blockquote>
+<p>필요 전역변수: 없음 (레지스터만 조작)</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">PORT_init</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 1. Port D 클럭 인에이블</span>
+<span class="w">    </span><span class="n">PCC</span><span class="o">-&gt;</span><span class="n">PCCn</span><span class="p">[</span><span class="n">PCC_PORTD_INDEX</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PCC_PCCn_CGC_MASK</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 2. 입력: 푸쉬 버튼 D1~D5 (외부 확장보드 풀업 스위치: 눌림=0, 안눌림=1)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PORTD</span><span class="o">-&gt;</span><span class="n">PCR</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PORT_PCR_MUX</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">   </span><span class="c1">// GPIO 모드</span>
+<span class="w">        </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PDDR</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w">            </span><span class="c1">// 입력 방향</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 3. 출력: LED D6</span>
+<span class="w">    </span><span class="n">PORTD</span><span class="o">-&gt;</span><span class="n">PCR</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PORT_PCR_MUX</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">       </span><span class="c1">// GPIO 모드</span>
+<span class="w">    </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PDDR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span><span class="w">                 </span><span class="c1">// 출력 방향</span>
+<span class="w">    </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span><span class="w">                 </span><span class="c1">// 초기값 1 → LED 끄기 (Active-low)</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr />
+<h2 id="5-psor-pcor-ptor-pdir-fun_detective_switch">5. 출력 / 입력 레지스터 — <code>PSOR</code> <code>PCOR</code> <code>PTOR</code> <code>PDIR</code> <code>fun_Detective_Switch()</code></h2>
+<table>
+<thead>
+<tr>
+<th>레지스터</th>
+<th>기능</th>
+<th>사용 예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PSOR</code></td>
+<td><strong>1 쓴 비트 → 출력 1 (Set)</strong></td>
+<td><code>PTD-&gt;PSOR \|= (1&lt;&lt;6);</code></td>
+</tr>
+<tr>
+<td><code>PCOR</code></td>
+<td><strong>1 쓴 비트 → 출력 0 (Clear)</strong></td>
+<td><code>PTD-&gt;PCOR \|= (1&lt;&lt;6);</code></td>
+</tr>
+<tr>
+<td><code>PTOR</code></td>
+<td><strong>1 쓴 비트 → 토글</strong></td>
+<td><code>PTD-&gt;PTOR \|= (1&lt;&lt;6);</code></td>
+</tr>
+<tr>
+<td><code>PDIR</code></td>
+<td><strong>핀 입력값 읽기</strong></td>
+<td><code>if (PTD-&gt;PDIR &amp; (1&lt;&lt;n))</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">입력 읽기 패턴</h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// 풀업 스위치 (외부 확장보드): 눌리면 0</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SW_pin</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* 눌림 */</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// NXP 내장 버튼 (SW2=PTC12): 눌리면 1</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PTC</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">PTC12</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* 눌림 */</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// week3</span>
+</code></pre></div>
+
+<h3 id="week5">스위치 감지 함수 (week5)</h3>
+<blockquote>
+<p>필요 전역변수: 없음 (매개변수만 사용)</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">fun_Detective_Switch</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">SW_pin</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 풀업식: 눌린 상태면 1 리턴</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SW_pin</span><span class="p">)))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="c1">// 눌림</span>
+<span class="w">    </span><span class="k">else</span><span class="w">                              </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="c1">// 안눌림</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr />
+<h2 id="6">6. 소자별 극성 표</h2>
+<table>
+<thead>
+<tr>
+<th>소자</th>
+<th>연결 핀</th>
+<th>타입</th>
+<th>ON</th>
+<th>OFF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>내장 RGB LED (Blue/Red/Green)</td>
+<td>PTD0 / PTD15 / PTD16</td>
+<td><strong>공통 애노드 (Active-low)</strong></td>
+<td><code>PCOR</code> (0 출력)</td>
+<td><code>PSOR</code> (1 출력)</td>
+</tr>
+<tr>
+<td>확장보드 LED 8개</td>
+<td>PTD1~D8</td>
+<td><strong>공통 애노드 (Active-low)</strong></td>
+<td><code>PCOR</code></td>
+<td><code>PSOR</code></td>
+</tr>
+<tr>
+<td>7-Segment 세그먼트 선 (A~G)</td>
+<td>PTD1~D7</td>
+<td><strong>공통 캐소드 (Active-high)</strong></td>
+<td><code>PSOR</code> (1 출력)</td>
+<td><code>PCOR</code> (0 출력)</td>
+</tr>
+<tr>
+<td>7-Segment 자릿수 선택 (com)</td>
+<td>PTD10~D13</td>
+<td>Active-high</td>
+<td><code>PSOR</code> = 해당 자리 선택</td>
+<td><code>PCOR</code> = 선택 해제</td>
+</tr>
+<tr>
+<td>피에조 부저</td>
+<td>PTD11 (ex5-1) / PTD12 (ex5-4)</td>
+<td><strong>Active-high</strong></td>
+<td><code>PSOR</code></td>
+<td><code>PCOR</code></td>
+</tr>
+<tr>
+<td>외부 확장보드 스위치</td>
+<td>PTD0~D5 등</td>
+<td>풀업식</td>
+<td>눌림 = <strong>0</strong></td>
+<td>안눌림 = <strong>1</strong></td>
+</tr>
+<tr>
+<td>NXP 내장 버튼 SW2/SW3</td>
+<td>PTC12 / PTC13</td>
+<td>—</td>
+<td>눌림 = <strong>1</strong></td>
+<td>안눌림 = <strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>암기 팁</strong>: LED는 "0이 켠다"(PCOR=ON), 세그먼트·부저는 "1이 켠다"(PSOR=ON).</p>
+</blockquote>
+<hr />
+<h2 id="7-led-fun_flash_led">7. LED 제어 패턴 — <code>fun_flash_LED()</code></h2>
+<h3 id="active-low">켜기/끄기 (Active-low 기준)</h3>
+<div class="highlight"><pre><span></span><code><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w">   </span><span class="c1">// LED ON  (0 출력)</span>
+<span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w">   </span><span class="c1">// LED OFF (1 출력)</span>
+</code></pre></div>
+
+<h3 id="week5_1">점멸 함수 (week5)</h3>
+<blockquote>
+<p>⚠️ 필요 전역변수: 없음 (매개변수만 사용). 단 <code>delay_ms</code> 함수 필요 (→ <code>lpit0_ch0_flag_counter</code>, 10번 섹션 참조)</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">fun_flash_LED</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">ms</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">LED_pin</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// ms 간격으로 LED_pin 점멸</span>
+<span class="w">    </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">LED_pin</span><span class="p">);</span><span class="w">   </span><span class="c1">// LED 켜기</span>
+<span class="w">    </span><span class="n">delay_ms</span><span class="p">(</span><span class="n">ms</span><span class="p">);</span>
+<span class="w">    </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">LED_pin</span><span class="p">);</span><span class="w">   </span><span class="c1">// LED 끄기</span>
+<span class="w">    </span><span class="n">delay_ms</span><span class="p">(</span><span class="n">ms</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="shift-week5-ex3-3-8-led-05">순차 shift (week5 ex3-3: 8개 LED 좌→우, 0.5초 간격)</h3>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span><span class="w">  </span><span class="c1">// 이전 LED 끄기</span>
+<span class="w">    </span><span class="k">else</span><span class="w">       </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">8</span><span class="p">);</span><span class="w">        </span><span class="c1">// 처음엔 마지막 LED 끄기</span>
+<span class="w">    </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w">                   </span><span class="c1">// 현재 LED 켜기</span>
+<span class="w">    </span><span class="n">delay_ms</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr />
+<h2 id="8-7-num-seg_out-seg_out_qudra">8. 7-세그먼트 제어 — <code>num()</code> <code>Seg_out()</code> <code>Seg_out_qudra()</code></h2>
+<h3 id="ptd1d7-ag">세그먼트 구조 (PTD1~D7 = A~G 선)</h3>
+<div class="highlight"><pre><span></span><code>       A (PTD1)
+      ㅡㅡㅡ
+  F   ㅣ   ㅣ B (PTD2)
+(PTD6)ㅣ G ㅣ
+      ㅡㅡㅡ   (PTD7)
+  E   ㅣ   ㅣ C (PTD3)
+(PTD5)ㅣ   ㅣ
+      ㅡㅡㅡ   ㅇ DOT
+       D (PTD4)
+</code></pre></div>
+
+<h3 id="8-1-switch-week6-num">8-1. 숫자 패턴 — switch 방식 (week6, <code>num()</code>)</h3>
+<blockquote>
+<p>필요 전역변수: 없음 (레지스터만 조작)</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">num</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">nom</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 1자리 숫자를 세그먼트에 출력 (공통 캐소드: PSOR=ON)</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">nom</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span><span class="w">  </span><span class="c1">// A,B,C,D,E,F ON / G OFF</span>
+<span class="w">        </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">1</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">2</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">3</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">4</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">5</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">6</span><span class="p">;</span>
+<span class="w">        </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">7</span><span class="p">;</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="w">  </span><span class="c1">// B,C ON</span>
+<span class="w">        </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">2</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">3</span><span class="p">;</span>
+<span class="w">        </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">1</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">4</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">5</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">6</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">7</span><span class="p">;</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// ... case 2~9 동일 패턴 (켤 선은 PSOR, 끌 선은 PCOR)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="8-2-week7-fnd_data">8-2. 숫자 패턴 — 배열 방식 (week7, FND_DATA)</h3>
+<p><strong>필요 전역변수 (함수 위에 같이 복붙):</strong></p>
+<div class="highlight"><pre><span></span><code><span class="kt">uint32_t</span><span class="w"> </span><span class="n">FND_DATA</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mh">0x7E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0C</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB6</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9E</span><span class="p">,</span><span class="w"> </span><span class="mh">0xCC</span><span class="p">,</span><span class="w"> </span><span class="mh">0xDA</span><span class="p">,</span><span class="w"> </span><span class="mh">0xFA</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4E</span><span class="p">,</span><span class="w"> </span><span class="mh">0xFE</span><span class="p">,</span><span class="w"> </span><span class="mh">0xCE</span><span class="p">};</span>
+<span class="c1">//                        0     1     2     3     4     5     6     7     8     9</span>
+<span class="kt">uint32_t</span><span class="w"> </span><span class="n">FND_SEL</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mh">0x0100</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0200</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0400</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0800</span><span class="p">};</span><span class="w">  </span><span class="c1">// 자릿수 선택 (D8~D11)</span>
+<span class="kt">uint32_t</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">              </span><span class="c1">// FND select pin index (Seg_out이 0~3 순환시킴)</span>
+<span class="kt">uint32_t</span><span class="w"> </span><span class="n">num0</span><span class="p">,</span><span class="w"> </span><span class="n">num1</span><span class="p">,</span><span class="w"> </span><span class="n">num2</span><span class="p">,</span><span class="w"> </span><span class="n">num3</span><span class="p">;</span><span class="w">  </span><span class="c1">// 각 자릿값 (num0=일의자리 ... num3=천의자리)</span>
+<span class="kt">uint32_t</span><span class="w"> </span><span class="n">Dtime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">          </span><span class="c1">// 딜레이 시간 (Seg_out/KeyScan 공유)</span>
+</code></pre></div>
+
+<h3 id="8-3">8-3. 멀티플렉싱 — 자릿수별로 빠르게 교체 (잔상 효과)</h3>
+<p><strong>2자리 (week6 ex4-3, com = D10/D11, 2ms 주기):</strong></p>
+<blockquote>
+<p>⚠️ 필요: <code>num()</code> 함수 (8-1) + <code>delay_ms</code> 함수 (→ <code>lpit0_ch0_flag_counter</code>, 10번 섹션 참조). 전역변수 자체는 불필요.</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">Seg_out</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 2자리 수를 2개 세그먼트에 출력</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">d10</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">d1</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">num</span><span class="p">(</span><span class="n">d10</span><span class="p">);</span>
+<span class="w">        </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">10</span><span class="p">;</span><span class="w">  </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">11</span><span class="p">;</span><span class="w">  </span><span class="c1">// 십의 자리 ON</span>
+<span class="w">        </span><span class="n">delay_ms</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="w">        </span><span class="n">num</span><span class="p">(</span><span class="n">d1</span><span class="p">);</span>
+<span class="w">        </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">10</span><span class="p">;</span><span class="w">  </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">11</span><span class="p">;</span><span class="w">  </span><span class="c1">// 일의 자리 ON</span>
+<span class="w">        </span><span class="n">delay_ms</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>4자리 (week6 ex4-2, com = D10~D13):</strong></p>
+<blockquote>
+<p>⚠️ 필요: <code>num()</code> 함수 (8-1) + <code>delay_ms</code> 함수 (→ <code>lpit0_ch0_flag_counter</code>, 10번 섹션 참조). 전역변수 자체는 불필요.</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="c1">// com6=천의자리(D10), com5=백의자리(D11), com4=십의자리(D12), com3=일의자리(D13)</span>
+<span class="n">num</span><span class="p">(</span><span class="n">d1000</span><span class="p">);</span>
+<span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">10</span><span class="p">;</span><span class="w">  </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">11</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">12</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">13</span><span class="p">;</span><span class="w">  </span><span class="c1">// 천의 자리만 ON</span>
+<span class="n">delay_ms</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="c1">// ... 백/십/일의 자리도 같은 방식으로 순차 교체</span>
+</code></pre></div>
+
+<p><strong>4자리 배열 방식 (week7 ex5-2, <code>Seg_out</code>):</strong></p>
+<blockquote>
+<p>⚠️ 필요 전역변수: 위 8-2의 5종 세트 (<code>FND_DATA</code>, <code>FND_SEL</code>, <code>j</code>, <code>num0~3</code>, <code>Dtime</code>) + <code>delay_us</code> 함수 (→ <code>lpit0_ch0_flag_counter</code>도 필요, 10번 섹션 참조)</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">Seg_out</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">number</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Dtime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span>
+<span class="w">    </span><span class="n">num3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">number</span><span class="o">/</span><span class="mi">1000</span><span class="p">)</span><span class="o">%</span><span class="mi">10</span><span class="p">;</span><span class="w">  </span><span class="n">num2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">number</span><span class="o">/</span><span class="mi">100</span><span class="p">)</span><span class="o">%</span><span class="mi">10</span><span class="p">;</span>
+<span class="w">    </span><span class="n">num1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">number</span><span class="o">/</span><span class="mi">10</span><span class="p">)</span><span class="o">%</span><span class="mi">10</span><span class="p">;</span><span class="w">    </span><span class="n">num0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">number</span><span class="o">%</span><span class="mi">10</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FND_SEL</span><span class="p">[</span><span class="n">j</span><span class="p">];</span><span class="w">        </span><span class="c1">// 자릿수 선택</span>
+<span class="w">    </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x7f</span><span class="p">;</span><span class="w">              </span><span class="c1">// 세그먼트 선 초기화</span>
+<span class="w">    </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FND_DATA</span><span class="p">[</span><span class="n">num3</span><span class="p">];</span><span class="w">    </span><span class="c1">// 숫자 패턴 출력</span>
+<span class="w">    </span><span class="n">delay_us</span><span class="p">(</span><span class="n">Dtime</span><span class="p">);</span>
+<span class="w">    </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xfff</span><span class="p">;</span><span class="w">             </span><span class="c1">// 전체 끄기</span>
+<span class="w">    </span><span class="n">j</span><span class="o">++</span><span class="p">;</span><span class="w">                           </span><span class="c1">// 다음 자릿수 (마지막엔 j=0)</span>
+<span class="w">    </span><span class="c1">// ... num2, num1, num0 반복</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr />
+<h2 id="9-keyscan">9. 키패드 제어 — <code>KeyScan()</code></h2>
+<h3 id="port-e">하드웨어 연결 (PORT E)</h3>
+<ul>
+<li><strong>행(Row, 출력)</strong>: PTE12, PTE14, PTE15 — 스캔용으로 순차 HIGH 출력</li>
+<li><strong>열(Column, 입력)</strong>: PTE0~PTE3 — 풀다운 + 필터 설정 (<a href="#4-gpio-핀-설정">4-3</a> 참조)</li>
+</ul>
+<h3 id="keyscan-week7-ex5-1">KeyScan (week7 ex5-1)</h3>
+<blockquote>
+<p>⚠️ 필요 전역변수: <code>Dtime</code> (8-2 참조) + <code>delay_ms</code> 함수 (→ <code>lpit0_ch0_flag_counter</code> 필요, 10번 섹션 참조)</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="kt">uint32_t</span><span class="w"> </span><span class="nf">KeyScan</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">Dtime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">Kbuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">12</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">14</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">15</span><span class="p">;</span><span class="w">   </span><span class="c1">// 모든 행 LOW로 초기화</span>
+
+<span class="w">    </span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">12</span><span class="p">;</span><span class="w">                   </span><span class="c1">// 1행만 HIGH</span>
+<span class="w">    </span><span class="n">delay_ms</span><span class="p">(</span><span class="n">Dtime</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="n">Kbuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">    </span><span class="c1">// '1'</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="n">Kbuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">    </span><span class="c1">// '4'</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="n">Kbuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span><span class="w">    </span><span class="c1">// '7'</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="n">Kbuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span><span class="p">;</span><span class="w">   </span><span class="c1">// '*'</span>
+<span class="w">    </span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">12</span><span class="p">;</span><span class="w">                   </span><span class="c1">// 1행 LOW</span>
+
+<span class="w">    </span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">14</span><span class="p">;</span><span class="w">                   </span><span class="c1">// 2행만 HIGH</span>
+<span class="w">    </span><span class="n">delay_ms</span><span class="p">(</span><span class="n">Dtime</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="n">Kbuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">    </span><span class="c1">// '2'</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="n">Kbuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w">    </span><span class="c1">// '5'</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="n">Kbuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span><span class="w">    </span><span class="c1">// '8'</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="n">Kbuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">    </span><span class="c1">// '0'</span>
+<span class="w">    </span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">14</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">15</span><span class="p">;</span><span class="w">                   </span><span class="c1">// 3행만 HIGH</span>
+<span class="w">    </span><span class="n">delay_ms</span><span class="p">(</span><span class="n">Dtime</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="n">Kbuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">    </span><span class="c1">// '3'</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="n">Kbuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span><span class="w">    </span><span class="c1">// '6'</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="n">Kbuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span><span class="w">    </span><span class="c1">// '9'</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="n">Kbuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">;</span><span class="w">   </span><span class="c1">// '#'</span>
+<span class="w">    </span><span class="n">PTE</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">15</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Kbuff</span><span class="p">;</span><span class="w">   </span><span class="c1">// 눌린 키 값 (없으면 0)</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="_4">키 매트릭스 정리</h3>
+<table>
+<thead>
+<tr>
+<th>행＼열</th>
+<th>E0</th>
+<th>E1</th>
+<th>E2</th>
+<th>E3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E12</strong></td>
+<td>1</td>
+<td>4</td>
+<td>7</td>
+<td>*(11)</td>
+</tr>
+<tr>
+<td><strong>E14</strong></td>
+<td>2</td>
+<td>5</td>
+<td>8</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>E15</strong></td>
+<td>3</td>
+<td>6</td>
+<td>9</td>
+<td>#(12)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="week7-ex5-1-led">활용 예 (week7 ex5-1: 키 → 부저/LED)</h3>
+<div class="highlight"><pre><span></span><code><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KeyScan</span><span class="p">();</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">key</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w">       </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">11</span><span class="p">;</span><span class="w">   </span><span class="c1">// 부저 ON  (Active-high)</span>
+<span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">key</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w">  </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">15</span><span class="p">;</span><span class="w">   </span><span class="c1">// 내장 Red LED ON (Active-low)</span>
+<span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">11</span><span class="p">;</span><span class="w">                   </span><span class="c1">// 부저 OFF</span>
+<span class="w">    </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">15</span><span class="p">;</span><span class="w">                   </span><span class="c1">// Red LED OFF</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr />
+<h2 id="10-lpit0-lpit0_init-delay_ms-delay_us">10. 딜레이 (LPIT0) — <code>LPIT0_init()</code> <code>delay_ms()</code> <code>delay_us()</code></h2>
+<p><strong>필요 전역변수 (delay 함수 위에 같이 복붙):</strong></p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">lpit0_ch0_flag_counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="c1">// LPIT0 타임아웃 카운터 (delay_ms/delay_us 필수)</span>
+</code></pre></div>
+
+<h3 id="lpit0_init-week57">LPIT0_init — 타이머 초기화 (week5~7 공통)</h3>
+<blockquote>
+<p>전역변수 불필요 (매개변수만 사용)</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">LPIT0_init</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">delay</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">timeout</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// LPIT 클럭 설정</span>
+<span class="w">    </span><span class="n">PCC</span><span class="o">-&gt;</span><span class="n">PCCn</span><span class="p">[</span><span class="n">PCC_LPIT_INDEX</span><span class="p">]</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">PCC_PCCn_PCS</span><span class="p">(</span><span class="mi">6</span><span class="p">);</span><span class="w">      </span><span class="c1">// Clock Src = 6 (SPLL2_DIV2_CLK)</span>
+<span class="w">    </span><span class="n">PCC</span><span class="o">-&gt;</span><span class="n">PCCn</span><span class="p">[</span><span class="n">PCC_LPIT_INDEX</span><span class="p">]</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="n">PCC_PCCn_CGC_MASK</span><span class="p">;</span><span class="w">    </span><span class="c1">// LPIT0에 클럭 공급</span>
+
+<span class="w">    </span><span class="c1">// LPIT 초기화</span>
+<span class="w">    </span><span class="n">LPIT0</span><span class="o">-&gt;</span><span class="n">MCR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="n">LPIT_MCR_M_CEN_MASK</span><span class="p">;</span><span class="w">   </span><span class="c1">// M_CEN=1: 모듈 클럭 활성화</span>
+
+<span class="w">    </span><span class="n">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">delay</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">40000</span><span class="p">;</span><span class="w">             </span><span class="c1">// ms 기준 (40MHz 클럭 → 1ms = 40000클럭)</span>
+<span class="w">    </span><span class="n">LPIT0</span><span class="o">-&gt;</span><span class="n">TMR</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">TVAL</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">timeout</span><span class="p">;</span><span class="w">      </span><span class="c1">// 채널 0 타임아웃 값</span>
+<span class="w">    </span><span class="n">LPIT0</span><span class="o">-&gt;</span><span class="n">TMR</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">TCTRL</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="n">LPIT_TMR_TCTRL_T_EN_MASK</span><span class="p">;</span><span class="w">  </span><span class="c1">// T_EN=1: 타이머 채널 활성화</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<blockquote>
+<p>week6 일부 코드는 <code>TCTRL |= 0x11</code> (매크로 대신 숫자), week7 <code>delay_us</code>는 <code>timeout = delay * 40</code> (us 기준).</p>
+</blockquote>
+<h3 id="delay_ms-ms-week56">delay_ms — ms 딜레이 (week5~6)</h3>
+<blockquote>
+<p>⚠️ 필요 전역변수: <code>lpit0_ch0_flag_counter</code> (위 선언문 복붙) + <code>LPIT0_init</code> 함수</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">delay_ms</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ms</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">LPIT0_init</span><span class="p">(</span><span class="n">ms</span><span class="p">);</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="n">LPIT0</span><span class="o">-&gt;</span><span class="n">MSR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">LPIT_MSR_TIF0_MASK</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span><span class="w">  </span><span class="c1">// CH0 타임아웃 플래그 대기</span>
+<span class="w">    </span><span class="n">lpit0_ch0_flag_counter</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="n">LPIT0</span><span class="o">-&gt;</span><span class="n">MSR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="n">LPIT_MSR_TIF0_MASK</span><span class="p">;</span><span class="w">                  </span><span class="c1">// 플래그 클리어 (1을 써서 지움)</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="delay_us-us-week7">delay_us — us 딜레이 (week7)</h3>
+<blockquote>
+<p>⚠️ 필요 전역변수: <code>lpit0_ch0_flag_counter</code> (위 선언문 복붙) + <code>LPIT0_init</code> 함수 (단, <code>timeout = delay*40</code> 버전)</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">delay_us</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">us</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">LPIT0_init</span><span class="p">(</span><span class="n">us</span><span class="p">);</span><span class="w">                                    </span><span class="c1">// LPIT0_init 내부에서 *40</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="n">LPIT0</span><span class="o">-&gt;</span><span class="n">MSR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x01</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span><span class="w">                  </span><span class="c1">// 플래그 대기</span>
+<span class="w">    </span><span class="n">lpit0_ch0_flag_counter</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="n">LPIT0</span><span class="o">-&gt;</span><span class="n">MSR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span><span class="w">                                </span><span class="c1">// 플래그 클리어</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<blockquote>
+<p><strong>주의</strong>: <code>delay_ms</code>/<code>delay_us</code> 사용 시 전역변수 <code>int lpit0_ch0_flag_counter = 0;</code> 선언 필수.</p>
+</blockquote>
+<hr />
+<h2 id="11">11. 부록: 방식 대응표</h2>
+<p>week3~4는 헤더 없이 주소를 직접 <code>#define</code> → 이후 주차는 <code>device_registers.h</code>의 구조체/매크로 사용. <strong>하는 일은 완전히 동일.</strong></p>
+<table>
+<thead>
+<tr>
+<th>raw #define 방식 (week3~4)</th>
+<th>device_registers.h 방식 (week5~)</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#define PCC_BASE 0x40065000</code></td>
+<td>—</td>
+<td>PCC 베이스 주소</td>
+</tr>
+<tr>
+<td><code>PCC_PORTD \|= (1&lt;&lt;CGC_BIT)</code> (CGC_BIT=30)</td>
+<td><code>PCC-&gt;PCCn[PCC_PORTD_INDEX] = PCC_PCCn_CGC_MASK</code></td>
+<td>포트 클럭 인에이블</td>
+</tr>
+<tr>
+<td><code>PORTD_PCR0 &amp;= ~((0b111)&lt;&lt;MUX_BITS); PORTD_PCR0 \|= (1&lt;&lt;MUX_BITS);</code> (MUX_BITS=8)</td>
+<td><code>PORTD-&gt;PCR[0] = PORT_PCR_MUX(1);</code></td>
+<td>MUX=1 → GPIO 모드</td>
+</tr>
+<tr>
+<td><code>GPIOD_PDDR \|= (1&lt;&lt;PTD0)</code></td>
+<td><code>PTD-&gt;PDDR \|= (1&lt;&lt;0);</code></td>
+<td>출력 방향 설정</td>
+</tr>
+<tr>
+<td><code>GPIOD_PDDR &amp;= ~(1&lt;&lt;n)</code></td>
+<td><code>PTD-&gt;PDDR &amp;= ~(1&lt;&lt;n);</code></td>
+<td>입력 방향 설정</td>
+</tr>
+<tr>
+<td><code>GPIOD_PSOR \|= (1&lt;&lt;PTD0)</code></td>
+<td><code>PTD-&gt;PSOR \|= (1&lt;&lt;0);</code></td>
+<td>출력 1 (Set)</td>
+</tr>
+<tr>
+<td><code>GPIOD_PCOR \|= (1&lt;&lt;PTD0)</code></td>
+<td><code>PTD-&gt;PCOR \|= (1&lt;&lt;0);</code></td>
+<td>출력 0 (Clear)</td>
+</tr>
+<tr>
+<td><code>GPIOD_PTOR \|= (1&lt;&lt;PTD0)</code></td>
+<td><code>PTD-&gt;PTOR \|= (1&lt;&lt;0);</code></td>
+<td>출력 토글</td>
+</tr>
+<tr>
+<td><code>GPIOC_PDIR &amp; (1&lt;&lt;PTC12)</code></td>
+<td><code>PTC-&gt;PDIR &amp; (1&lt;&lt;12)</code></td>
+<td>입력 읽기</td>
+</tr>
+<tr>
+<td><code>PORTC-&gt;PCR[12] = 0x00000110</code> (week3)</td>
+<td><code>PORTC-&gt;PCR[12] = PORT_PCR_MUX(1) \| PORT_PCR_PFE(1);</code></td>
+<td>GPIO + 입력필터</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gpio">GPIO 레지스터 오프셋 (암기용)</h3>
+<p><code>PDOR(0x00) → PSOR(0x04) → PCOR(0x08) → PTOR(0x0C) → PDIR(0x10) → PDDR(0x14)</code></p>
+<h3 id="_5">보드 핀 맵 (자주 쓰는 것)</h3>
+<table>
+<thead>
+<tr>
+<th>핀</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PTD0</td>
+<td>내장 Blue LED</td>
+</tr>
+<tr>
+<td>PTD15 / PTD16</td>
+<td>내장 Red / Green LED</td>
+</tr>
+<tr>
+<td>PTC12 / PTC13</td>
+<td>내장 버튼 SW2 / SW3</td>
+</tr>
+<tr>
+<td>PTD1~D7</td>
+<td>7-Segment 선 A~G</td>
+</tr>
+<tr>
+<td>PTD10~D13</td>
+<td>7-Segment 자릿수 com (또는 week7에서 D8~D11)</td>
+</tr>
+<tr>
+<td>PTD11 / PTD12</td>
+<td>피에조 부저 (ex5-1 / ex5-4)</td>
+</tr>
+<tr>
+<td>PTE12/14/15</td>
+<td>키패드 행(출력)</td>
+</tr>
+<tr>
+<td>PTE0~3</td>
+<td>키패드 열(입력)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="12-gpio">12. 비상용: 헤더 없이 GPIO 제어</h2>
+<blockquote>
+<p>만약 교수가 <code>device_registers.h</code> 없이 GPIO를 설정·출력하라고 하면 → <strong>레지스터 주소를 <code>#define</code>으로 직접 선언</strong>해서 쓴다. week3~4 실습이 바로 이 방식이다.</p>
+</blockquote>
+<h3 id="12-1">12-1. 주소 구조 (암기 포인트)</h3>
+<p>레지스터 주소 = <strong>베이스 주소 + 오프셋</strong>. 베이스 3개와 오프셋 규칙만 알면 모든 포트에 적용 가능.</p>
+<table>
+<thead>
+<tr>
+<th>베이스</th>
+<th>주소</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PCC_BASE</code></td>
+<td><code>0x40065000</code></td>
+<td>포트 클럭 인에이블</td>
+</tr>
+<tr>
+<td><code>PORTx_BASE</code></td>
+<td>PORTC=<code>0x4004B000</code>, PORTD=<code>0x4004C000</code></td>
+<td>핀 MUX 설정 (PCR)</td>
+</tr>
+<tr>
+<td><code>GPIOx_BASE</code></td>
+<td>GPIOC=<code>0x400FF080</code>, GPIOD=<code>0x400FF0C0</code></td>
+<td>입출력 데이터</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>오프셋</th>
+<th>레지스터</th>
+<th>기능</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PCC + <code>0x12C</code> / + <code>0x130</code></td>
+<td>PCC_PORTC / PCC_PORTD</td>
+<td>포트 C/D 클럭 (30번 비트=CGC)</td>
+</tr>
+<tr>
+<td>PORTx + <code>n*4</code></td>
+<td>PCR[n]</td>
+<td>핀 n의 MUX (8~10비트, 001=GPIO)</td>
+</tr>
+<tr>
+<td>GPIOx + <code>0x04</code></td>
+<td>PSOR</td>
+<td>출력 1 (Set)</td>
+</tr>
+<tr>
+<td>GPIOx + <code>0x08</code></td>
+<td>PCOR</td>
+<td>출력 0 (Clear)</td>
+</tr>
+<tr>
+<td>GPIOx + <code>0x0C</code></td>
+<td>PTOR</td>
+<td>출력 토글</td>
+</tr>
+<tr>
+<td>GPIOx + <code>0x10</code></td>
+<td>PDIR</td>
+<td>입력 읽기</td>
+</tr>
+<tr>
+<td>GPIOx + <code>0x14</code></td>
+<td>PDDR</td>
+<td>방향 (1=출력, 0=입력)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>PCR[n] 오프셋 = <code>n * 4</code> (예: PCR12 = 0x30, PCR15 = 0x3C, PCR16 = 0x40)</p>
+</blockquote>
+<h3 id="12-2-week4-led_testh">12-2. 통째로 베껴 쓰는 템플릿 (week4 led_test.h 원본)</h3>
+<div class="highlight"><pre><span></span><code><span class="cm">/* ===== 베이스 주소 ===== */</span>
+<span class="cp">#define PCC_BASE   0x40065000</span>
+<span class="cp">#define PORTC_BASE 0x4004B000</span>
+<span class="cp">#define PORTD_BASE 0x4004C000</span>
+<span class="cp">#define GPIOC_BASE 0x400FF080</span>
+<span class="cp">#define GPIOD_BASE 0x400FF0C0</span>
+
+<span class="cm">/* ===== 포트 클럭 ===== */</span>
+<span class="cp">#define PCC_PORTC *((volatile unsigned*)(PCC_BASE + 0x12C))</span>
+<span class="cp">#define PCC_PORTD *((volatile unsigned*)(PCC_BASE + 0x130))</span>
+<span class="cp">#define CGC_BIT 30                     </span><span class="c1">// 클럭 인에이블 비트</span>
+
+<span class="cm">/* ===== 핀 MUX (필요한 핀만 선언) ===== */</span>
+<span class="cp">#define PORTC_PCR12 *((volatile unsigned*)(PORTC_BASE + 0x30))  </span><span class="c1">// SW2</span>
+<span class="cp">#define PORTD_PCR0  *((volatile unsigned*)(PORTD_BASE + 0x00))  </span><span class="c1">// Blue LED</span>
+<span class="cp">#define PORTD_PCR15 *((volatile unsigned*)(PORTD_BASE + 0x3C))  </span><span class="c1">// Red LED</span>
+<span class="cp">#define MUX_BITS 8                     </span><span class="c1">// MUX 필드 시작 비트 (001 = GPIO)</span>
+
+<span class="cm">/* ===== GPIO 데이터 레지스터 ===== */</span>
+<span class="cp">#define GPIOC_PDIR *((volatile unsigned*)(GPIOC_BASE + 0x10))  </span><span class="c1">// 입력 읽기</span>
+<span class="cp">#define GPIOD_PSOR *((volatile unsigned*)(GPIOD_BASE + 0x04))  </span><span class="c1">// 출력 Set</span>
+<span class="cp">#define GPIOD_PCOR *((volatile unsigned*)(GPIOD_BASE + 0x08))  </span><span class="c1">// 출력 Clear</span>
+<span class="cp">#define GPIOD_PTOR *((volatile unsigned*)(GPIOD_BASE + 0x0C))  </span><span class="c1">// 출력 토글</span>
+<span class="cp">#define GPIOD_PDDR *((volatile unsigned*)(GPIOD_BASE + 0x14))  </span><span class="c1">// 방향</span>
+
+<span class="cm">/* ===== 핀 번호 ===== */</span>
+<span class="cp">#define PTD0  0   </span><span class="c1">// Blue LED</span>
+<span class="cp">#define PTD15 15  </span><span class="c1">// Red LED</span>
+<span class="cp">#define PTC12 12  </span><span class="c1">// SW2</span>
+</code></pre></div>
+
+<h3 id="12-3">12-3. 설정 절차 (헤더 방식과 순서 동일)</h3>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/* 1. 포트 클럭 인에이블 */</span>
+<span class="w">    </span><span class="n">PCC_PORTC</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">CGC_BIT</span><span class="p">);</span><span class="w">   </span><span class="c1">// PORTC (스위치용)</span>
+<span class="w">    </span><span class="n">PCC_PORTD</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">CGC_BIT</span><span class="p">);</span><span class="w">   </span><span class="c1">// PORTD (LED용)</span>
+
+<span class="w">    </span><span class="cm">/* 2. MUX = GPIO (8~10비트를 001로) */</span>
+<span class="w">    </span><span class="n">PORTC_PCR12</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="p">((</span><span class="mb">0b111</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">MUX_BITS</span><span class="p">);</span><span class="w">  </span><span class="c1">// 3비트 클리어 후</span>
+<span class="w">    </span><span class="n">PORTC_PCR12</span><span class="w"> </span><span class="o">|=</span><span class="w">  </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">MUX_BITS</span><span class="p">);</span><span class="w">        </span><span class="c1">// 001 설정</span>
+<span class="w">    </span><span class="n">PORTD_PCR0</span><span class="w">  </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="p">((</span><span class="mb">0b111</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">MUX_BITS</span><span class="p">);</span>
+<span class="w">    </span><span class="n">PORTD_PCR0</span><span class="w">  </span><span class="o">|=</span><span class="w">  </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">MUX_BITS</span><span class="p">);</span>
+
+<span class="w">    </span><span class="cm">/* 3. 방향 설정 */</span>
+<span class="w">    </span><span class="n">GPIOC_PDDR</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">PTC12</span><span class="p">);</span><span class="w">   </span><span class="c1">// SW2: 입력 (0을 쓴다)</span>
+<span class="w">    </span><span class="n">GPIOD_PDDR</span><span class="w"> </span><span class="o">|=</span><span class="w">  </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">PTD0</span><span class="p">);</span><span class="w">    </span><span class="c1">// Blue LED: 출력 (1을 쓴다)</span>
+
+<span class="w">    </span><span class="cm">/* 4. 입출력 */</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">GPIOC_PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">PTC12</span><span class="p">))</span><span class="w">   </span><span class="c1">// SW2 눌림? (내장버튼: 눌림=1)</span>
+<span class="w">            </span><span class="n">GPIOD_PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">PTD0</span><span class="p">);</span><span class="w">   </span><span class="c1">// Blue LED ON (Active-low)</span>
+<span class="w">        </span><span class="k">else</span>
+<span class="w">            </span><span class="n">GPIOD_PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">PTD0</span><span class="p">);</span><span class="w">   </span><span class="c1">// Blue LED OFF</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<blockquote>
+<p><strong>핵심</strong>: 헤더 방식과 하는 일·순서가 완전히 같다. <code>PCC-&gt;PCCn[PCC_PORTD_INDEX]</code> 대신 <code>PCC_PORTD</code>, <code>PTD-&gt;PSOR</code> 대신 <code>GPIOD_PSOR</code>로 바뀐 것뿐. (<a href="#11-부록-방식-대응표">11. 대응표</a> 참조)</p>
+</blockquote>
+<hr />
+<h2 id="13">13. 점검용: 하드웨어 즉석 체크 코드</h2>
+<blockquote>
+<p>실습 전 10분 점검 시간용. <strong>전선을 다 연결할 필요 없이, 지금 연결된 것만 즉석에서 확인</strong>하는 코드 모음.</p>
+</blockquote>
+<h3 id="13-1-led-1">13-1. LED 1개 즉석 체크 (가장 빠름)</h3>
+<p>의심되는 LED 핀 하나만 골라서 점멸시켜 본다. 눈으로 바로 확인 가능.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// main의 while(1) 안에 임시로 넣는다</span>
+<span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span><span class="w">   </span><span class="c1">// D6 LED ON</span>
+<span class="n">delay_ms</span><span class="p">(</span><span class="mi">300</span><span class="p">);</span>
+<span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span><span class="w">   </span><span class="c1">// D6 LED OFF</span>
+<span class="n">delay_ms</span><span class="p">(</span><span class="mi">300</span><span class="p">);</span>
+</code></pre></div>
+
+<ul>
+<li><strong>켜지면</strong> → 포트 클럭/MUX/방향/전선 모두 정상</li>
+<li><strong>안 켜지면</strong> → ① <code>PCC</code> 클럭 인에이블 빠뜨림 ② <code>PCR</code> MUX 설정 누락 ③ <code>PDDR</code> 방향 누락 ④ 점퍼선 접속 불량 순으로 확인</li>
+</ul>
+<h3 id="13-2-1">13-2. 스위치 1개 즉석 체크 (입력 검증)</h3>
+<p>스위치 상태를 LED로 바로 보여준다. 전선 2개(스위치+LED)만 연결하면 됨.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// while(1) 안에: 스위치(D1) 누르면 LED(D6) 켜짐</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PDIR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)))</span><span class="w">   </span><span class="c1">// 풀업 스위치: 눌림=0</span>
+<span class="w">    </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span><span class="w">     </span><span class="c1">// LED ON</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span><span class="w">     </span><span class="c1">// LED OFF</span>
+</code></pre></div>
+
+<ul>
+<li><strong>반응 없으면</strong> → ① 해당 핀 <code>PDDR &amp;= ~</code> 입력 설정 확인 ② 스위치 극성(풀업/풀다운) 확인 ③ GND 공통 연결 확인</li>
+</ul>
+<h3 id="13-3">13-3. 세그먼트 즉석 체크 (출력 일괄 검증)</h3>
+<p>숫자 <code>8</code>은 <strong>7개 선 전부 ON</strong>이므로 한 번에 모든 세그먼트 선을 검증할 수 있다.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// while(1) 안에: 모든 선 + 첫 번째 자릿수 ON</span>
+<span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">1</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">2</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">3</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">4</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">5</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">6</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">7</span><span class="p">;</span><span class="w">  </span><span class="c1">// A~G 전부 ON</span>
+<span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">10</span><span class="p">;</span><span class="w">   </span><span class="c1">// com 첫 자리 선택 (Active-high)</span>
+</code></pre></div>
+
+<ul>
+<li><strong>일부 선만 안 켜지면</strong> → 그 선의 점퍼선/핀 연결 불량</li>
+<li><strong>자릿수가 안 바뀌면</strong> → com 핀(PTD10~13) 연결 확인</li>
+</ul>
+<h3 id="13-4">13-4. 키패드 즉석 체크</h3>
+<p><code>KeyScan()</code> 결과를 세그먼트나 LED로 표시 (week7 ex5-2 구조 그대로):</p>
+<div class="highlight"><pre><span></span><code><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KeyScan</span><span class="p">();</span>
+<span class="n">Seg_out</span><span class="p">(</span><span class="n">key</span><span class="p">);</span><span class="w">   </span><span class="c1">// 눌린 키가 FND에 표시됨 → 행/열 연결 즉시 확인</span>
+</code></pre></div>
+
+<ul>
+<li><strong>특정 행/열만 무반응</strong> → 해당 행(E12/14/15) 또는 열(E0~3) 점퍼선 확인</li>
+</ul>
+<h3 id="10">점검 순서 요약 (10분 기준)</h3>
+<ol>
+<li><strong>LED 점멸</strong> 1개 → 클럭/포트 설정 생존 확인 (30초)</li>
+<li><strong>스위치→LED</strong> 연동 → 입력 경로 확인 (1분)</li>
+<li><strong>세그먼트 <code>8</code> 출력</strong> → 7개 선 일괄 확인 (1분)</li>
+<li><strong>키패드→FND</strong> 표시 → 행/열 매트릭스 확인 (2분)</li>
+<li>나머지 시간: 실습 코드 업로드 및 동작 확인</li>
+</ol>
+<hr />
+<h2 id="14-fnd_data-fnd_sel">14. 응용: 세그먼트 출력 핀 재설정 (배열 방식) — <code>FND_DATA[]</code> <code>FND_SEL[]</code></h2>
+<blockquote>
+<p>week7의 <code>FND_DATA</code>/<code>FND_SEL</code> 배열 방식은 <strong>비트 패턴이 핀 번호와 1:1로 대응</strong>된다. 핀 배정이 바뀌면 배열 값을 다시 계산해야 한다.</p>
+</blockquote>
+<h3 id="14-1">14-1. 원리: 배열 값 = 핀 비트맵</h3>
+<div class="highlight"><pre><span></span><code><span class="kt">uint32_t</span><span class="w"> </span><span class="n">FND_DATA</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mh">0x7E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0C</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB6</span><span class="p">,</span><span class="w"> </span><span class="p">...};</span>
+<span class="kt">uint32_t</span><span class="w"> </span><span class="n">FND_SEL</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mh">0x0100</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0200</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0400</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0800</span><span class="p">};</span>
+</code></pre></div>
+
+<ul>
+<li><code>FND_DATA[n]</code>의 각 비트 = 세그먼트 선 A~G가 연결된 <strong>핀 번호 위치</strong></li>
+<li>예: <code>0x7E</code> = <code>0b0111 1110</code> → 비트 1~6이 1 → <strong>PTD1~D6</strong>이 ON (숫자 0 = A,B,C,D,E,F)</li>
+</ul>
+<div class="highlight"><pre><span></span><code>비트:    7 6 5 4 3 2 1 0
+0x7E =   0 1 1 1 1 1 1 0
+              G F E D C B A   ← A=비트1(PTD1), B=비트2(PTD2), ... G=비트7(PTD7)
+</code></pre></div>
+
+<ul>
+<li><code>FND_SEL[j]</code>도 마찬가지: <code>0x0100</code> = 비트8 → <strong>PTD8</strong> = 첫 번째 자릿수 com</li>
+</ul>
+<h3 id="14-2">14-2. 핀이 바뀌었을 때 재계산 절차</h3>
+<p><strong>예시: 세그먼트 선을 PTD1~D7 대신 PTD0~D6에 연결해야 한다면?</strong></p>
+<ol>
+<li><strong>매핑표 작성</strong>: 새 핀 배정을 적는다
+   <code>A→PTD0, B→PTD1, C→PTD2, D→PTD3, E→PTD4, F→PTD5, G→PTD6</code></li>
+<li><strong>숫자별로 켤 선의 비트를 더한다</strong>:
+   <code>숫자 0 = A+B+C+D+E+F = 비트0+1+2+3+4+5 = 0b0011 1111 = 0x3F
+   숫자 1 = B+C         = 비트1+2         = 0b0000 0110 = 0x06</code></li>
+<li><strong>배열 재작성</strong>:
+   <code>c
+   uint32_t FND_DATA[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x46, 0x7F, 0x67};</code></li>
+<li><strong>com 핀도 바뀌면 FND_SEL 재작성</strong>: 예를 들어 com을 PTD12~15로 옮기면
+   <code>c
+   uint32_t FND_SEL[4] = {0x1000, 0x2000, 0x4000, 0x8000};  // 비트12~15</code></li>
+<li><strong><code>Seg_out</code>의 클리어 마스크도 수정</strong>: <code>PTD-&gt;PCOR = 0x7f;</code> 부분이 "세그먼트 선 비트 전체"를 가리키므로, 새 핀 범위에 맞게 바꾼다 (위 예시에서는 우연히 동일하게 0x7F).</li>
+</ol>
+<h3 id="14-3-alsb">14-3. 참고: 숫자별 세그먼트 패턴표 (A=LSB 순서)</h3>
+<table>
+<thead>
+<tr>
+<th>숫자</th>
+<th>켜는 선</th>
+<th>A=비트0 기준</th>
+<th>현재 코드 (A=비트1 기준)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>A B C D E F</td>
+<td>0x3F</td>
+<td>0x7E</td>
+</tr>
+<tr>
+<td>1</td>
+<td>B C</td>
+<td>0x06</td>
+<td>0x0C</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A B D E G</td>
+<td>0x5B</td>
+<td>0xB6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A B C D G</td>
+<td>0x4F</td>
+<td>0x9E</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B C F G</td>
+<td>0x66</td>
+<td>0xCC</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A C D F G</td>
+<td>0x6D</td>
+<td>0xDA</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A C D E F G</td>
+<td>0x7D</td>
+<td>0xFA</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A B C F</td>
+<td>0x47</td>
+<td>0x4E</td>
+</tr>
+<tr>
+<td>8</td>
+<td>A B C D E F G</td>
+<td>0x7F</td>
+<td>0xFE</td>
+</tr>
+<tr>
+<td>9</td>
+<td>A B C D F G</td>
+<td>0x67</td>
+<td>0xCE</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>위 표는 실습 코드의 <code>FND_DATA</code> 값을 비트 디코딩해서 검증한 것 (7=ABCF, 9=ABCFG로 F가 켜지는 변형 패턴). 시험에서는 <strong>교수 회로도의 핀 배정에 맞춰 위 절차대로 재계산</strong>하면 된다.</p>
+</blockquote>
+<h3 id="14-4-switch-week6">14-4. switch 방식(week6)의 핀 재설정</h3>
+<p>switch 방식은 배열이 아니라 <code>1&lt;&lt;n</code> 상수가 흩어져 있으므로, <strong>핀 번호 상수를 <code>#define</code>으로 빼두면</strong> 수정이 한 곳에서 끝난다:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#define SEG_A 1   </span><span class="c1">// A선 = PTD1</span>
+<span class="cp">#define SEG_B 2</span>
+<span class="cp">#define SEG_C 3</span>
+<span class="cp">#define SEG_D 4</span>
+<span class="cp">#define SEG_E 5</span>
+<span class="cp">#define SEG_F 6</span>
+<span class="cp">#define SEG_G 7</span>
+
+<span class="c1">// num() 안에서: PTD-&gt;PSOR |= 1&lt;&lt;SEG_A | 1&lt;&lt;SEG_B; ...</span>
+<span class="c1">// 핀이 바뀌면 #define 값만 수정하면 전체에 반영됨</span>
+</code></pre></div>
+
+<hr />
+<h2 id="15">15. 트러블슈팅 사례</h2>
+<blockquote>
+<p>week8 ADC 실습에서 실제로 겪은 버그 3건의 원인 분석. 시험에서 "왜 안 되지?" 할 때 이 순서로 의심할 것.</p>
+</blockquote>
+<h3 id="30">30초 요약 (쉬운 버전)</h3>
+<ol>
+<li><strong>딜레이 버그</strong> — LPIT 타이머는 "주방 타이머"다. 울리면 "울렸다" 표시(플래그)가 붙고, 다음 사용 전에 그 표시를 지워야 한다. 그런데 이 칩은 <strong>1을 써야 지워지는</strong> 이상한 규칙(W1C)이라, <code>|= 0x00</code>(0 쓰기)으로는 절대 안 지워진다. 안 지워지면 두 번째 딜레이부터 "어, 이미 울렸네?" 하고 바로 통과 → <strong>딜레이 0초</strong>. week7에서 멀쩡해 보였던 건, 그 딜레이가 "세그먼트 빠르게 깜빡이기"용이라 0초가 돼도 오히려 잘 보였기 때문. 버그가 있었는데 티가 안 났을 뿐이다. 반대로 <strong>"뻗음"은 표시가 아예 안 뜨는 경우</strong> → 클럭 초기화 누락이 원인 (또는 delay가 아니라 <code>while(adc_complete()==0)</code> ADC 대기에서 멈춘 것일 수도 — 둘 다 while 대기문이라 헷갈리기 쉽다).</li>
+<li><strong>D11이 항상 LOW</strong> — 그 핀은 세그먼트 4번째 자리의 "전원 스위치"로 이미 사용 중이다. 코드가 1초에 수백 번 켰다 껐다 하며 대부분 꺼진 상태(LOW)로 둔다. 거기에 "0일 때 켜지는" LED를 꽂으면 항상 켜져 보인다. <strong>고장이 아니라 자리 점유 문제.</strong></li>
+<li><strong>세그먼트가 0만 표시</strong> — 표시할 숫자(<code>desplay_num</code>)를 루프 밖에서 딱 한 번만 계산했다. 그 시점엔 ADC 값이 0이라, 시험 시작 전에 답안지에 0을 써놓고 시험 중에 안 고친 셈. <strong>루프 안에서 매번 계산</strong>해야 한다.</li>
+</ol>
+<h3 id="1-delay">사례 1: delay()를 만나면 프로그램이 뻗음</h3>
+<p><strong>원인 후보 순서 (위부터 확인):</strong>
+1. <strong><code>SPLL_init_160MHz()</code> 누락/실패</strong> → LPIT 클럭 소스가 <code>PCS(6)=SPLL2_DIV2_CLK</code>라서, SPLL이 안 돌면 타이머가 영원히 카운트 못 함 → <code>while((LPIT0-&gt;MSR &amp; 0x01)==0);</code> 무한루프 ← <strong>가장 유력</strong>
+2. <code>PCC-&gt;PCCn[PCC_LPIT_INDEX] |= PCC_PCCn_CGC_MASK;</code> 누락 → LPIT에 클럭 미공급
+3. <code>LPIT0-&gt;MCR |= LPIT_MCR_M_CEN_MASK;</code> 누락 → 모듈 클럭 비활성</p>
+<p><strong>숨어있던 코드 결함 (뻗음이 아니라 딜레이 무력화):</strong></p>
+<div class="highlight"><pre><span></span><code><span class="n">LPIT0</span><span class="o">-&gt;</span><span class="n">MSR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span><span class="w">   </span><span class="c1">// ✗ 틀림: MSR은 W1C(1을 써야 지워짐). 0을 OR하면 아무 변화 없음</span>
+<span class="n">LPIT0</span><span class="o">-&gt;</span><span class="n">MSR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">;</span><span class="w">   </span><span class="c1">// ✓ 정답: TIF0 플래그 클리어 (|= LPIT_MSR_TIF0_MASK와 동일)</span>
+</code></pre></div>
+
+<ul>
+<li>증상: 첫 delay 이후 플래그가 계속 1 → 두 번째 호출부터 while 즉시 통과 → <strong>딜레이가 0이 됨</strong></li>
+<li>week6/7에서 "정상"으로 보였던 이유: 세그먼트 멀티플렉싱·키패드 스캔은 딜레이 0이어도 동작해서 버그가 숨겨짐. <strong>진짜 타이밍이 필요한 곳</strong>(LED 점멸 주기, 부저 비프)에서만 드러남</li>
+</ul>
+<p><strong>버그의 출처 (전수 조사 결과):</strong></p>
+<table>
+<thead>
+<tr>
+<th>주차</th>
+<th>파일</th>
+<th>MSR 클리어</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>week5</td>
+<td>교수 예제 <code>실습3_예제_Three_LEDs_Left_Right.txt</code></td>
+<td><code>\|= LPIT_MSR_TIF0_MASK</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>week5</td>
+<td>학생 코드 전부</td>
+<td>매크로</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>week6</strong></td>
+<td><strong>교수 예제 <code>실습1_FND_94출력.txt</code></strong></td>
+<td><strong><code>\|= 0x00</code></strong></td>
+<td>❌ <strong>원천</strong></td>
+</tr>
+<tr>
+<td>week6</td>
+<td>학생 코드 ex4-1~4</td>
+<td><code>\|= 0x00</code> (복붙)</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>week7</td>
+<td>ex5-1 (교수 예제)</td>
+<td>매크로</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>week7</td>
+<td>ex5-2/3/4</td>
+<td><code>\|= 0x00</code></td>
+<td>❌</td>
+</tr>
+<tr>
+<td>week8</td>
+<td>테스트용.c, ex6-3.c</td>
+<td><code>\|= 0x00</code></td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>week5가 정상이었던 이유: <strong>week5에는 버그가 없었다</strong> (교수 예제도 학생 코드도 정상 버전)</li>
+<li><code>|= 0x00</code>은 <strong>week6 교수 수업자료에서 처음 등장</strong>한 오타가 복붙으로 퍼진 것</li>
+<li>week5 강의자료 <code>리뷰.md</code>에 "MSR의 TIF는 W1C라서 1을 써야 지워진다. 0을 쓰면 안 지워진다"고 명시됨 → 강의자료의 원칙과 week6 예제가 서로 모순</li>
+<li><strong>시험 대비</strong>: 교수님이 배포/판서한 코드에 <code>MSR |= 0x00</code>이 보이면 오타임을 알아채고 <code>|= 0x01</code>로 고쳐 쓸 것</li>
+</ul>
+<h3 id="1-2">사례 1-2: "의도된 코드 아닐까?" / "왜 몰랐을까?" 검증</h3>
+<p><strong>Q. <code>|= 0x00</code>이 다른 기능을 하는 의도된 코드일 수 있나?</strong></p>
+<p>A. <strong>불가능. 순수한 no-op(아무 일도 안 함)이다.</strong>
+- MSR은 W1C 레지스터: 1을 쓴 비트만 지워지고, 0을 쓴 비트는 <strong>변경 금지</strong> 규칙
+- <code>|= 0x00</code>은 모든 비트에 0을 OR → 어떤 비트도 건드리지 않음. 읽기도 아니고 쓰기도 아닌, 완전한 빈 명령
+- "플래그를 유지하는 트릭" 같은 부수효과도 없음. 의도적으로 쓸 이유가 존재하지 않는다
+- 같은 교수님의 week5 예제·week7 ex5-1·<code>fnd_common.h</code>는 전부 정상 클리어(<code>|= LPIT_MSR_TIF0_MASK</code> 또는 <code>= LPIT_MSR_TIF0_MASK</code>) → week6 예제만 다른 것은 오타로밖에 설명이 안 됨</p>
+<p><strong>Q. week6에서 왜 문제를 못 느꼈나? — 실행 시뮬레이션</strong></p>
+<p>week6의 모든 <code>delay_ms</code> 호출은 전부 <code>delay_ms(2)</code> (세그먼트 잔상용)뿐이다. 버그 코드로 실행하면:</p>
+<div class="highlight"><pre><span></span><code>[1회차 delay_ms(2)]
+  LPIT0_init(2)  → 타이머 재설정, 2ms 카운트 시작
+  while 대기     → 2ms 후 플래그=1, 정상 탈출 ✓
+  MSR |= 0x00    → 플래그 안 지워짐 (1 그대로 남음)
+
+[2회차 delay_ms(2)부터 영원히]
+  LPIT0_init(2)  → 타이머 재설정 (그러나 플래그는 이미 1)
+  while 대기     → 플래그가 이미 1이라 즉시 통과 → 실제 대기 0ms
+  MSR |= 0x00    → 여전히 안 지워짐
+</code></pre></div>
+
+<p><strong>눈에 보이는 결과:</strong>
+- 세그먼트 갱신 주기: 설계 2ms → 실제 ~0.01ms (약 200배 빨라짐)
+- 잔상 효과: <strong>오히려 더 좋아짐</strong> (빠를수록 깜빡임이 안 보임)
+- 숫자 표시: 정상. 밝기: 정상~약간 더 밝음
+- <strong>인간의 눈으로 구분 불가능.</strong> "동작 확인 완료"라고 적을 수밖에 없는 버그</p>
+<p><strong>유일하게 티가 날 뻔한 곳 — ex4-4 초시계:</strong>
+- 설계: <code>Seg_out_qudra</code> 1회 = 80ms (2ms×4자리×10반복) → 12번 호출 = 1초 카운트
+- 버그 실행: 1회 = ~0.4ms → <strong>초시계가 1초에 200초씩 올라가는 폭주</strong>
+- 그런데 이 파일 주석에 "동작 확인 x"라고 기록됨 → <strong>실행해보지 않아서 발견 못 함</strong>
+- 만약 실행했다면 "초가 미친 듯이 빨리 올라간다"로 즉시 체감 가능했을 것</p>
+<p><strong>결론</strong>: 못 느낀 게 정상이다. week6에서 실제로 돌린 코드(ex4-1~3)는 전부 "빠를수록 좋은" 용도라 버그가 성능을 해치지 않았고, 유일하게 티가 날 ex4-4는 미실행이었다.</p>
+<h3 id="1-3-10">사례 1-3: 딜레이 함수 점검 코드 (10초 확인법)</h3>
+<blockquote>
+<p>시험장에서 delay 함수를 배포받았을 때, <strong>눈으로 10초 만에</strong> 플래그 버그를 검출하는 방법.</p>
+</blockquote>
+<p><strong>방법 A: 코드 읽기 (가장 빠름, 5초)</strong></p>
+<div class="highlight"><pre><span></span><code><span class="c1">// delay_ms / delay_us 함수 끝부분의 이 줄을 찾는다:</span>
+<span class="n">LPIT0</span><span class="o">-&gt;</span><span class="n">MSR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span><span class="w">                  </span><span class="c1">// ✗ 버그 (플래그 안 지워짐)</span>
+<span class="n">LPIT0</span><span class="o">-&gt;</span><span class="n">MSR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">;</span><span class="w">                  </span><span class="c1">// ✓ 정상</span>
+<span class="n">LPIT0</span><span class="o">-&gt;</span><span class="n">MSR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="n">LPIT_MSR_TIF0_MASK</span><span class="p">;</span><span class="w">    </span><span class="c1">// ✓ 정상</span>
+<span class="n">LPIT0</span><span class="o">-&gt;</span><span class="n">MSR</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">LPIT_MSR_TIF0_MASK</span><span class="p">;</span><span class="w">    </span><span class="c1">// ✓ 정상</span>
+</code></pre></div>
+
+<p><strong>방법 B: LED 점멸 실험 (빌드 가능할 때, 10초)</strong></p>
+<p>딜레이가 "빠를수록 좋은" 용도(세그먼트)가 아니라 <strong>눈에 보이는 용도</strong>(LED 점멸)로 쓰면 버그가 즉시 드러난다:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// while(1) 안에 넣는 점검 코드 — LED 1개를 500ms 간격으로 점멸</span>
+<span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span><span class="w">   </span><span class="c1">// LED ON</span>
+<span class="n">delay_ms</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PSOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span><span class="w">   </span><span class="c1">// LED OFF</span>
+<span class="n">delay_ms</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>관측 결과</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5초 간격으로 느긋하게 점멸</td>
+<td>✅ 정상</td>
+</tr>
+<tr>
+<td><strong>엄청 빠르게 점멸하거나 계속 켜져 보임</strong></td>
+<td>❌ 플래그 버그 (딜레이가 0초가 됨)</td>
+</tr>
+<tr>
+<td>첫 점멸 후 멈춤 / 아예 안 켜짐</td>
+<td>❌ 클럭 초기화 누락 (SPLL/PCC 확인)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>방법 C: 카운터 값 확인 (디버거 사용 시)</strong></p>
+<p><code>lpit0_ch0_flag_counter</code>는 delay가 호출될 때마다 1씩 증가하는 전역변수다. 디버거로 이 값을 보면:
+- delay 10번 호출 후 값이 10 → 정상
+- 값이 1에서 멈춤 → 첫 호출 이후 while이 즉시 통과하고 있다는 뜻은 아니지만(카운터는 매번 증가), <strong>경과 시간과 카운터가 안 맞으면</strong> 버그 의심</p>
+<p><strong>점검 순서 요약</strong>: A(코드 읽기)로 1차 확인 → 의심스러우면 B(LED 점멸)로 실측. 세그먼트 코드로는 절대 검출 불가능하다는 점을 기억할 것.</p>
+<h3 id="2-d11-low">사례 2: D11 포트가 계속 LOW만 출력 (제어 불가)</h3>
+<p><strong>원인: 핀 고장이 아니라 핀 점유 충돌.</strong>
+- ex6-3/테스트용.c에서 D11 = <code>FND_SEL[3]</code>(0x0800) = FND 4번째 자릿수 com 핀
+- <code>Seg_out</code>이 매 주기 D11을 HIGH로 켜는 시간은 1/4뿐이고, 매 단계 <code>PTD-&gt;PCOR = 0xfff</code>가 D0~D11 전부 클리어
+- → D11은 설계상 대부분 LOW. Active-low LED를 연결하면 "항상 켜져 있는" 것처럼 보임
+- <strong>교훈</strong>: 여분 출력이 필요하면 FND가 안 쓰는 핀(D0, D12, D13 등)을 쓸 것. 테스트 전에 그 핀이 다른 기능에 배정됐는지부터 확인.</p>
+<p><strong>핀 맵 불일치 주의</strong>: week6 com = D10~D13 / week7~8 코드 com = D8~D11. 배선과 코드가 다르면 자릿수 선택이 전부 어긋남.</p>
+<h3 id="3">사례 3: 애노드/캐소드 논리가 꼬인 것처럼 보임</h3>
+<p><strong>관측</strong>: "PCOR 쓰면 다 켜지고, 세그먼트는 항상 꺼짐"
+<strong>코드는 week7 교수 예제와 동일해서 문제없었음. 진짜 원인 후보:</strong>
+1. PCOR로 켜진 것은 FND가 아니라 <strong>확장보드 LED</strong>(공통 애노드라 PCOR=ON이 정상)였을 가능성
+2. com 핀 배선/코드 불일치(D10~13 vs D8~11)로 자릿수 선택이 안 돼 세그먼트가 항상 꺼져 보임
+3. 실제 모듈/배선이 강의자료(커먼 캐소드)와 다르게 연결됨</p>
+<p><strong>극성 혼동 시 확인 절차:</strong>
+1. 세그먼트 선 1개 + com 1개만 연결
+2. <code>PSOR |= 선</code> + <code>PSOR |= com</code> → 안 켜지면 <code>PCOR |= 선</code>으로 반전 시도
+3. 켜지는 조합이 곧 그 하드웨어의 극성 → <a href="#6-소자별-극성-표">6. 극성 표</a>에 메모</p>
+<h3 id="3-2-ex6-3">사례 3-2: 그 와중에 진짜 코드 버그 (ex6-3)</h3>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">desplay_num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adcResultInMv</span><span class="o">/</span><span class="n">votage_level</span><span class="p">;</span><span class="w">  </span><span class="c1">// ✗ 루프 밖에서 1회 계산 (이 시점 adcResultInMv=0)</span>
+
+<span class="k">for</span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">adcResultInMv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read_adc_chx</span><span class="p">();</span>
+<span class="w">    </span><span class="n">Seg_out</span><span class="p">(</span><span class="n">desplay_num</span><span class="p">);</span><span class="w">   </span><span class="c1">// 영원히 0만 표시</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>수정: 표시값은 루프 안에서 갱신 + 상한 클램프</strong> (ex6-3.c에 적용 완료)</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">convertAdcChan</span><span class="p">(</span><span class="mi">13</span><span class="p">);</span>
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="n">adc_complete</span><span class="p">()</span><span class="o">==</span><span class="mi">0</span><span class="p">){}</span>
+<span class="w">    </span><span class="n">adcResultInMv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read_adc_chx</span><span class="p">();</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">desplay_num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adcResultInMv</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">votage_level</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">desplay_num</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="n">desplay_num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span><span class="w">   </span><span class="c1">// 5000mV → 10 방지</span>
+<span class="w">    </span><span class="n">Seg_out</span><span class="p">(</span><span class="n">desplay_num</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>고쳤는데도 세그먼트가 안 켜졌다면?</strong> 보드 고장을 의심하기 전에 이 순서로 확인:
+1. <strong>com 핀 배선 불일치 (가장 유력)</strong> — 코드의 <code>FND_SEL</code>은 D8~D11을 자릿수 선택으로 쓴다. 배선이 week6 방식(D10~D13)으로 돼 있으면 4자리 전부 선택이 안 돼서 <strong>완전히 꺼져 보인다</strong>. 배선과 코드의 핀 맵이 같은지 먼저 확인.
+2. <strong>1자리 테스트</strong> — <a href="#13-점검용-하드웨어-즉석-체크-코드">13-3</a>의 "8 출력" 코드로 선 7개 + com 1개만 연결. 켜지면 선/모듈은 정상 → com 배선 문제 확정.
+3. <strong>그래도 안 되면</strong> 그때 모듈/보드 고장 의심 (다른 FND 모듈이나 핀으로 교체 테스트).</p>
+<h3 id="4-ex6-2">사례 4: 배열 인덱스 경계 버그 (ex6-2)</h3>
+<div class="highlight"><pre><span></span><code><span class="n">PTD</span><span class="o">-&gt;</span><span class="n">PCOR</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="p">((</span><span class="n">adcResultInMv</span><span class="o">/</span><span class="n">votage_level</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">);</span>
+<span class="c1">// 최대 전압 5000mV → 5000/625+1 = 9 → PTD9 (출력 설정 안 됨!) → 최대에서 아무 LED도 안 켜짐</span>
+</code></pre></div>
+
+<p><strong>교훈</strong>: ADC 구간 나누기는 <code>if (idx &gt; 최대) idx = 최대;</code> 클램프 습관화.</p>
+<h3 id="_6">트러블슈팅 일반 순서 (요약)</h3>
+<ol>
+<li><strong>클럭부터</strong> — PCC 인에이블, SPLL/SOSC 초기화 누락 여부 (뻗음의 1순위 원인)</li>
+<li><strong>핀 점유 확인</strong> — 그 핀이 다른 기능(FND com 등)에 배정됐는지</li>
+<li><strong>극성 확인</strong> — PSOR/PCOR 중 뭐가 ON인지 1핀으로 실험</li>
+<li><strong>변수 갱신 위치</strong> — 센서값으로 계산한 변수가 루프 안에 있는지</li>
+<li><strong>배열 경계</strong> — 최대/최소 입력에서 인덱스가 범위를 벗어나지 않는지</li>
+</ol>
+<hr />
+<h2 id="16">16. 전역변수 지도</h2>
+<blockquote>
+<p><code>Seg_out</code> 같은 함수 위에 선언된 전역변수들이 <strong>어느 함수에서 쓰이는지</strong> 한눈에 보는 표.
+week7~8 스타일(ex5-2/ex6-3) 기준.</p>
+</blockquote>
+<h3 id="16-1">16-1. 전역변수 → 사용 함수 매트릭스</h3>
+<table>
+<thead>
+<tr>
+<th>전역변수</th>
+<th>선언 위치</th>
+<th>읽는 함수</th>
+<th>쓰는(변경하는) 함수</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lpit0_ch0_flag_counter</code></td>
+<td>파일 상단</td>
+<td>(디버깅용, 로직 미사용)</td>
+<td><code>delay_ms</code> / <code>delay_us</code> (<code>++</code>)</td>
+<td>딜레이 호출 횟수 카운터. <strong>없으면 컴파일 에러</strong></td>
+</tr>
+<tr>
+<td><code>FND_DATA[10]</code></td>
+<td>파일 상단</td>
+<td><code>Seg_out</code></td>
+<td>없음 (상수처럼 읽기만)</td>
+<td>숫자 0~9 → 세그먼트 비트 패턴</td>
+</tr>
+<tr>
+<td><code>FND_SEL[4]</code></td>
+<td>파일 상단</td>
+<td><code>Seg_out</code></td>
+<td>없음 (읽기만)</td>
+<td>자릿수 선택 비트 (com 핀)</td>
+</tr>
+<tr>
+<td><code>j</code></td>
+<td>파일 상단</td>
+<td><code>Seg_out</code> (인덱스로 읽음)</td>
+<td><code>Seg_out</code> (<code>j++</code>, <code>j=0</code>)</td>
+<td>현재 출력 중인 자릿수 번호 (0~3 순환)</td>
+</tr>
+<tr>
+<td><code>num0</code>~<code>num3</code></td>
+<td>파일 상단</td>
+<td><code>Seg_out</code> (FND_DATA 인덱스)</td>
+<td><code>Seg_out</code> (자릿수 분해해서 대입)</td>
+<td>표시할 숫자의 각 자릿값 (일/십/백/천)</td>
+</tr>
+<tr>
+<td><code>Dtime</code></td>
+<td>파일 상단</td>
+<td><code>Seg_out</code>, <code>KeyScan</code> (delay_us 인자)</td>
+<td><code>Seg_out</code>, <code>KeyScan</code> (<code>= 1000</code>)</td>
+<td>딜레이 시간 (us). 두 함수가 공유</td>
+</tr>
+</tbody>
+</table>
+<h3 id="16-2">16-2. 함수 → 사용 전역변수 (역방향 조회)</h3>
+<table>
+<thead>
+<tr>
+<th>함수</th>
+<th>사용하는 전역변수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORT_init</code></td>
+<td>없음 (레지스터만 조작)</td>
+</tr>
+<tr>
+<td><code>WDOG_disable</code></td>
+<td>없음</td>
+</tr>
+<tr>
+<td><code>LPIT0_init</code></td>
+<td>없음 (매개변수 <code>delay</code>만 사용)</td>
+</tr>
+<tr>
+<td><code>delay_ms</code> / <code>delay_us</code></td>
+<td><code>lpit0_ch0_flag_counter</code></td>
+</tr>
+<tr>
+<td><code>Seg_out</code></td>
+<td><code>FND_DATA</code>, <code>FND_SEL</code>, <code>j</code>, <code>num0~3</code>, <code>Dtime</code></td>
+</tr>
+<tr>
+<td><code>KeyScan</code></td>
+<td><code>Dtime</code></td>
+</tr>
+<tr>
+<td><code>main</code></td>
+<td>(지역변수만 사용, 전역은 함수 경유)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="16-3">16-3. 의존 관계 그림</h3>
+<div class="highlight"><pre><span></span><code>main
+ ├─ Seg_out ──→ FND_DATA, FND_SEL, j, num0~3, Dtime
+ │     └─ delay_us ──→ lpit0_ch0_flag_counter
+ │           └─ LPIT0_init (전역변수 없음)
+ └─ KeyScan ──→ Dtime
+       └─ delay_us ──→ lpit0_ch0_flag_counter
+</code></pre></div>
+
+<h3 id="16-4">16-4. 실전 팁</h3>
+<p><strong>① 복붙할 때 빠뜨리면 안 되는 것</strong>
+- <code>delay_ms</code>/<code>delay_us</code>를 가져가면 → <code>lpit0_ch0_flag_counter</code> 선언도 같이 (없으면 컴파일 에러)
+- <code>Seg_out</code>을 가져가면 → <code>FND_DATA</code>, <code>FND_SEL</code>, <code>j</code>, <code>num0~3</code>, <code>Dtime</code> 전부 (5종 세트)
+- <code>KeyScan</code>을 가져가면 → <code>Dtime</code></p>
+<p><strong>② "이 변수 왜 전역이지?" → 이유</strong>
+- <code>j</code>: <code>Seg_out</code>이 호출될 때마다 다음 자릿수를 이어서 출력해야 하므로 <strong>함수가 끝나도 값이 유지</strong>돼야 함 → 전역 필수
+- <code>num0~3</code>: 사실 지역변수로 바꿔도 동작함 (교수님 스타일). 전역일 필요는 없음
+- <code>Dtime</code>: <code>Seg_out</code>과 <code>KeyScan</code>이 공유하려고 전역. 함수마다 다르게 쓰려면 지역으로 분리하는 게 안전
+- <code>lpit0_ch0_flag_counter</code>: 디버깅용이라 로직엔 영향 없지만, 선언이 없으면 컴파일 에러</p>
+<p><strong>③ 디버거로 확인할 때</strong>
+- 세그먼트가 이상하면 → <code>j</code>가 0~3을 순환하는지, <code>num0~3</code>에 올바른 자릿값이 들어갔는지 감시
+- 딜레이가 이상하면 → <code>lpit0_ch0_flag_counter</code>가 증가하는지 (사례 1-3 방법 C)</p>
+</body>
+</html>

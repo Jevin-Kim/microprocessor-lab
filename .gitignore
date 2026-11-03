@@ -1,0 +1,30 @@
+﻿# Keil/ARM Compiler
+*.elf
+*.hex
+*.bin
+*.axf
+*.o
+*.d
+*.su
+*.o.lst
+Objects/
+Listings/
+*.uvoptx
+*.uvprojx
+
+# 시스템 파일
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# 빌드 결과
+build/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
