@@ -1,6 +1,6 @@
 /*
- * Mode Manager Implementation
- * Manages 4 operating modes and state transitions
+ * 모드 관리자 구현
+ * 4가지 동작 모드 및 상태 전환 관리
  */
 
 #include "mode_manager.h"
@@ -19,11 +19,11 @@ static mode_state_t mode_state = {
 
 void mode_manager_init(void)
 {
-    /* Initialize with MODE_AUTO */
+    /* 모드 0 (자동)으로 초기화 */
     mode_state.current_mode = MODE_AUTO;
     mode_state.led_on = 1;
     
-    /* Set initial brightness */
+    /* 초기 밝기 설정 */
     LED_set_brightness(mode_state.brightness_auto);
 }
 
@@ -37,7 +37,7 @@ void mode_manager_set_mode(mode_t new_mode)
     if (new_mode > MODE_TIMER)
         return;
     
-    /* Stop timer if switching away from timer mode */
+    /* 타이머 모드에서 벗어날 때 타이머 중지 */
     if (mode_state.current_mode == MODE_TIMER)
     {
         timer_stop();
@@ -45,7 +45,7 @@ void mode_manager_set_mode(mode_t new_mode)
     
     mode_state.current_mode = new_mode;
     
-    /* Start timer if switching to timer mode */
+    /* 타이머 모드로 진입할 때 타이머 시작 */
     if (new_mode == MODE_TIMER)
     {
         timer_start(mode_state.timer_minutes);
@@ -63,12 +63,12 @@ void mode_manager_update(void)
     if (mode_state.led_on == 0)
         return;
     
-    uint8_t brightness = 50;  /* Default fallback */
+    uint8_t brightness = 50;  /* 기본값 */
     
     switch (mode_state.current_mode)
     {
         case MODE_AUTO:
-            /* Read CdS sensor and adjust brightness */
+            /* CdS 센서를 읽고 밝기 조절 */
             {
                 uint16_t cds_value = read_cds_sensor();
                 brightness = cds_to_brightness(cds_value);
@@ -77,7 +77,7 @@ void mode_manager_update(void)
             break;
         
         case MODE_MANUAL:
-            /* Read potentiometer and adjust brightness */
+            /* 가변저항을 읽고 밝기 조절 */
             {
                 uint16_t pot_value = read_potentiometer();
                 brightness = adc_to_brightness(pot_value);
@@ -86,12 +86,12 @@ void mode_manager_update(void)
             break;
         
         case MODE_CUSTOM:
-            /* Use preset brightness */
+            /* 프리셋 밝기 사용 */
             brightness = mode_state.brightness_custom;
             break;
         
         case MODE_TIMER:
-            /* Use preset brightness while counting down */
+            /* 카운트다운 중에 프리셋 밝기 사용 */
             brightness = mode_state.brightness_custom;
             break;
         
@@ -100,7 +100,7 @@ void mode_manager_update(void)
             break;
     }
     
-    /* Update LED brightness */
+    /* LED 밝기 업데이트 */
     LED_set_brightness(brightness);
 }
 
@@ -109,7 +109,7 @@ void mode_manager_set_brightness(uint8_t brightness)
     if (brightness > 100)
         brightness = 100;
     
-    /* Update brightness for current mode */
+    /* 현재 모드에 맞게 밝기 업데이트 */
     switch (mode_state.current_mode)
     {
         case MODE_CUSTOM:

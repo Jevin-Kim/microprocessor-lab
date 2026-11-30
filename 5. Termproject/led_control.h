@@ -1,6 +1,6 @@
 /*
- * LED PWM Control Header
- * Purpose: LED brightness control using PWM
+ * LED PWM 제어 헤더
+ * 목적: PWM을 사용한 LED 밝기 제어
  */
 
 #ifndef LED_CONTROL_H_
@@ -16,7 +16,7 @@
 #define LED_PWM_MOD_INDEX PCC_TPM2_INDEX
 #define LED_PWM_CHANNEL   0
 
-/* Function prototypes */
+/* 함수 프로토타입 */
 void LED_init(void);
 void LED_set_brightness(uint8_t duty_cycle);  /* duty_cycle: 0-100 */
 void LED_on(void);

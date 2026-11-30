@@ -1,6 +1,6 @@
 /*
- * 7-Segment Display Control Header
- * Purpose: Display mode number and timer countdown on 7-segment
+ * 7-세그먼트 디스플레이 제어 헤더
+ * 목적: 7-세그먼트에 모드 번호 및 타이머 카운트다운 표시
  */
 
 #ifndef DISPLAY_H_
@@ -26,11 +26,11 @@
 #define SEG_CODE_8  0xFE
 #define SEG_CODE_9  0xCE
 
-/* Function prototypes */
+/* 함수 프로토타입 */
 void display_init(void);
 void display_digit(uint8_t digit, uint8_t position);  /* position: 0-3 (D8-D11) */
-void display_number(uint16_t number);                  /* Display up to 4-digit number */
-void display_mode(uint8_t mode);                       /* Display mode number 0-3 */
+void display_number(uint16_t number);                  /* 최대 4자릿수 표시 */
+void display_mode(uint8_t mode);                       /* 모드 번호 0-3 표시 */
 void display_clear(void);
 
 #endif /* DISPLAY_H_ */

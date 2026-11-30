@@ -1,6 +1,6 @@
 /*
- * Interrupt Handlers Centralized
- * All IRQ handlers defined here to avoid conflicts
+ * 인터럽트 핸들러 중앙 관리
+ * 모든 IRQ 핸들러를 여기에 정의하여 충돌 방지
  */
 
 #include "device_registers.h"
@@ -8,32 +8,32 @@
 #include "button_interrupt.h"
 
 /*
- * LPIT0 Channel 1 Interrupt Handler
- * Called every 1 second for timer countdown
+ * LPIT0 채널 1 인터럽트 핸들러
+ * 타이머 카운트다운을 위해 매초 호출
  */
 void LPIT0_Ch1_IRQHandler(void)
 {
-    /* Clear interrupt flag */
+    /* 인터럽트 플래그 초기화 */
     LPIT0->MSR |= LPIT_MSR_TIF1_MASK;
     
-    /* Call timer control handler */
+    /* 타이머 제어 핸들러 호출 */
     extern void timer_countdown_handler(void);
     timer_countdown_handler();
 }
 
 /*
- * PORTC Interrupt Handler
- * Handles button press on PORTC11
+ * PORTC 인터럽트 핸들러
+ * PORTC11의 버튼 누름 처리
  */
 void PORTC_IRQHandler(void)
 {
-    /* Check if interrupt is from PORTC11 (button) */
+    /* PORTC11에서 인터럽트가 왔는지 확인 */
     if (PORTC->PCR[11] & PORT_PCR_ISF_MASK)
     {
-        /* Clear the interrupt flag */
+        /* 인터럽트 플래그 초기화 */
         PORTC->PCR[11] |= PORT_PCR_ISF_MASK;
         
-        /* Call button handler */
+        /* 버튼 핸들러 호출 */
         extern void button_press_handler(void);
         button_press_handler();
     }
