@@ -1,48 +1,0 @@
-Dependencies for Project 'ex2', Target 'Target 1': (DO NOT MODIFY !)
-CompilerVersion: 6150000::V6.15::ARMCLANG
-F (.\led_test.h)(0x6AB21787)()
-F (.\ex2-3.c)(0x6AB221FD)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-3 -O1 -ffunction-sections -Weverything -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./RTE/Device/S32K144HAxxxLHx-I./RTE/Device/S32K144HAxxxLHx-I./RTE/_Target_1-IC:/Users/User/AppData/Local/Arm/Packs/ARM/CMSIS/6.2.0/CMSIS/Core/Include-IC:/Users/User/AppData/Local/Arm/Packs/Keil/S32_SDK_DFP/1.5.1/platform/devices-IC:/Users/User/AppData/Local/Arm/Packs/Keil/S32_SDK_DFP/1.5.1/platform/devices/common-D__UVISION_VERSION="533" -D_RTE_ -DCPU_S32K144HFT0VLLT -D_RTE_-o ./objects/ex2-3.o -MD)
-I (led_test.h)(0x6AB21787)
-F (C:\Users\User\AppData\Local\Arm\Packs\ARM\CMSIS-Compiler\2.1.0\source\armcc\retarget_io.c)(0x68C26B31)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-3 -O1 -ffunction-sections -Weverything -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./RTE/Device/S32K144HAxxxLHx-I./RTE/Device/S32K144HAxxxLHx-I./RTE/_Target_1-IC:/Users/User/AppData/Local/Arm/Packs/ARM/CMSIS/6.2.0/CMSIS/Core/Include-IC:/Users/User/AppData/Local/Arm/Packs/Keil/S32_SDK_DFP/1.5.1/platform/devices-IC:/Users/User/AppData/Local/Arm/Packs/Keil/S32_SDK_DFP/1.5.1/platform/devices/common-D__UVISION_VERSION="533" -D_RTE_ -DCPU_S32K144HFT0VLLT -D_RTE_-o ./objects/retarget_io.o -MD)
-I (C:\Keil_v5\ARM\ARMCLANG\include\string.h)(0x5F36C294)
-I (C:\Keil_v5\ARM\ARMCLANG\include\stdint.h)(0x5F36C298)
-I (C:\Keil_v5\ARM\ARMCLANG\include\stdio.h)(0x5F36C2A4)
-I (C:\Keil_v5\ARM\ARMCLANG\include\stdlib.h)(0x5F36C29E)
-I (C:\Keil_v5\ARM\ARMCLANG\include\assert.h)(0x5F36C286)
-I (C:\Keil_v5\ARM\ARMCLANG\include\rt_sys.h)(0x5F36C298)
-I (RTE\_Target_1\RTE_Components.h)(0x6AB20D31)
-F (C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices\startup.c)(0x65D4166A)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-3 -O1 -ffunction-sections -Weverything -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./RTE/Device/S32K144HAxxxLHx-I./RTE/Device/S32K144HAxxxLHx-I./RTE/_Target_1-IC:/Users/User/AppData/Local/Arm/Packs/ARM/CMSIS/6.2.0/CMSIS/Core/Include-IC:/Users/User/AppData/Local/Arm/Packs/Keil/S32_SDK_DFP/1.5.1/platform/devices-IC:/Users/User/AppData/Local/Arm/Packs/Keil/S32_SDK_DFP/1.5.1/platform/devices/common-D__UVISION_VERSION="533" -D_RTE_ -DCPU_S32K144HFT0VLLT -D_RTE_-o ./objects/startup.o -MD)
-I (C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices\startup.h)(0x65D41668)
-I (C:\Keil_v5\ARM\ARMCLANG\include\stdint.h)(0x5F36C298)
-I (C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices\device_registers.h)(0x65D41668)
-I (C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices\common\s32_core_cm4.h)(0x65D4166A)
-I (C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices\S32K144\include\S32K144.h)(0x65D4166A)
-I (C:\Users\User\AppData\Local\Arm\Packs\ARM\CMSIS\6.2.0\CMSIS\Core\Include\core_cm4.h)(0x68C26B32)
-I (C:\Users\User\AppData\Local\Arm\Packs\ARM\CMSIS\6.2.0\CMSIS\Core\Include\cmsis_version.h)(0x68C26B32)
-I (C:\Users\User\AppData\Local\Arm\Packs\ARM\CMSIS\6.2.0\CMSIS\Core\Include\cmsis_compiler.h)(0x68C26B32)
-I (C:\Users\User\AppData\Local\Arm\Packs\ARM\CMSIS\6.2.0\CMSIS\Core\Include\cmsis_armclang.h)(0x68C26B32)
-I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x5F267928)
-I (C:\Users\User\AppData\Local\Arm\Packs\ARM\CMSIS\6.2.0\CMSIS\Core\Include\m-profile\cmsis_armclang_m.h)(0x68C26B32)
-I (RTE\Device\S32K144HAxxxLHx\system_S32K144.h)(0x65D41668)
-I (C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices\S32K144\include\S32K144_features.h)(0x65D41668)
-I (C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices\devassert.h)(0x65D41668)
-I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x5F36C29C)
-F (RTE\Device\S32K144HAxxxLHx\S32K144_64_flash.sct)(0x65D4166A)()
-F (RTE\Device\S32K144HAxxxLHx\S32K144_64_ram.sct)(0x65D4166A)()
-F (RTE\Device\S32K144HAxxxLHx\startup_S32K144.S)(0x65D4166A)(--target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -masm=auto -c-gdwarf-3 -D__EVAL -I ./RTE/Device/S32K144HAxxxLHx-I./RTE/Device/S32K144HAxxxLHx-I./RTE/_Target_1-IC:/Users/User/AppData/Local/Arm/Packs/ARM/CMSIS/6.2.0/CMSIS/Core/Include-IC:/Users/User/AppData/Local/Arm/Packs/Keil/S32_SDK_DFP/1.5.1/platform/devices-IC:/Users/User/AppData/Local/Arm/Packs/Keil/S32_SDK_DFP/1.5.1/platform/devices/common-D__UVISION_VERSION=533 -D_RTE_ -DCPU_S32K144HFT0VLLT -D_RTE_-o ./objects/startup_s32k144.o)
-F (RTE\Device\S32K144HAxxxLHx\system_S32K144.c)(0x65D41668)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-3 -O1 -ffunction-sections -Weverything -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./RTE/Device/S32K144HAxxxLHx-I./RTE/Device/S32K144HAxxxLHx-I./RTE/_Target_1-IC:/Users/User/AppData/Local/Arm/Packs/ARM/CMSIS/6.2.0/CMSIS/Core/Include-IC:/Users/User/AppData/Local/Arm/Packs/Keil/S32_SDK_DFP/1.5.1/platform/devices-IC:/Users/User/AppData/Local/Arm/Packs/Keil/S32_SDK_DFP/1.5.1/platform/devices/common-D__UVISION_VERSION="533" -D_RTE_ -DCPU_S32K144HFT0VLLT -D_RTE_-o ./objects/system_s32k144.o -MD)
-I (C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices\device_registers.h)(0x65D41668)
-I (C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices\common\s32_core_cm4.h)(0x65D4166A)
-I (C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices\S32K144\include\S32K144.h)(0x65D4166A)
-I (C:\Keil_v5\ARM\ARMCLANG\include\stdint.h)(0x5F36C298)
-I (C:\Users\User\AppData\Local\Arm\Packs\ARM\CMSIS\6.2.0\CMSIS\Core\Include\core_cm4.h)(0x68C26B32)
-I (C:\Users\User\AppData\Local\Arm\Packs\ARM\CMSIS\6.2.0\CMSIS\Core\Include\cmsis_version.h)(0x68C26B32)
-I (C:\Users\User\AppData\Local\Arm\Packs\ARM\CMSIS\6.2.0\CMSIS\Core\Include\cmsis_compiler.h)(0x68C26B32)
-I (C:\Users\User\AppData\Local\Arm\Packs\ARM\CMSIS\6.2.0\CMSIS\Core\Include\cmsis_armclang.h)(0x68C26B32)
-I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x5F267928)
-I (C:\Users\User\AppData\Local\Arm\Packs\ARM\CMSIS\6.2.0\CMSIS\Core\Include\m-profile\cmsis_armclang_m.h)(0x68C26B32)
-I (RTE\Device\S32K144HAxxxLHx\system_S32K144.h)(0x65D41668)
-I (C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices\S32K144\include\S32K144_features.h)(0x65D41668)
-I (C:\Users\User\AppData\Local\Arm\Packs\Keil\S32_SDK_DFP\1.5.1\platform\devices\devassert.h)(0x65D41668)
-I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x5F36C29C)
-F (RTE\Device\S32K144HAxxxLHx\system_S32K144.h)(0x65D41668)()

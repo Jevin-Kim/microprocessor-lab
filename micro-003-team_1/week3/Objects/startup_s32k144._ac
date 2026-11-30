@@ -1,9 +1,0 @@
---target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -masm=auto -c
--gdwarf-3 -D__EVAL -I ./RTE/Device/S32K144HAxxxLHx
--I./RTE/Device/S32K144HAxxxLHx
--I./RTE/_Target_1
--IC:/Users/User/AppData/Local/Arm/Packs/ARM/CMSIS/6.2.0/CMSIS/Core/Include
--IC:/Users/User/AppData/Local/Arm/Packs/Keil/S32_SDK_DFP/1.5.1/platform/devices
--IC:/Users/User/AppData/Local/Arm/Packs/Keil/S32_SDK_DFP/1.5.1/platform/devices/common
--D__UVISION_VERSION=533 -D_RTE_ -DCPU_S32K144HFT0VLLT -D_RTE_
--o ./objects/startup_s32k144.o "RTE/Device/S32K144HAxxxLHx/startup_S32K144.S"
