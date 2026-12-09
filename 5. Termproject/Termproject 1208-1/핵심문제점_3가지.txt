@@ -1,0 +1,210 @@
+🔥 현재 코드의 핵심 문제점 (3가지만 체크!)
+
+════════════════════════════════════════════════════════════════════════════════
+
+❌ 문제 1️⃣: 타이머가 "1초 단위"로 감소함
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+교수님 요구:  "1분 단위로 감소" + "최대 60분"
+현재 코드:   timer_remaining이 초(seconds) 단위
+
+예: timer_start(300) → 300초 = 5분
+   timer_tick()마다 1초씩 감소
+   
+문제: 1초 주기로 감소하면 보고서/시연에서 오래 걸림!
+      그리고 60분을 최대로 하려면 초 단위로 3600초가 되어야 함
+
+[개선 방법]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+현재 mode_3_timer.c의 timer_tick() 수정:
+
+// 현재
+void timer_tick(void) {
+    if (timer_running && timer_remaining > 0) {
+        timer_remaining--;  ← 1초마다 감소
+        if (timer_remaining == 0)
+            timer_expired = 1;
+    }
+}
+
+// 개선된 버전
+static uint8_t second_counter = 0;  // 1~60 카운트
+
+void timer_tick(void) {
+    if (timer_running && timer_remaining > 0) {
+        second_counter++;  // 1초 증가
+        
+        if (second_counter >= 60) {
+            timer_remaining--;  ← 1분마다 감소! ✓
+            second_counter = 0;
+        }
+        
+        if (timer_remaining == 0)
+            timer_expired = 1;
+    }
+}
+
+이렇게 하면:
+timer_start(5)  → 5분 설정
+1초마다 tick → 60초 후 timer_remaining = 4
+60초 후 timer_remaining = 3
+... (5분 후) ...
+timer_remaining = 0 → LED OFF ✓
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+❌ 문제 2️⃣: 타이머 중 "조명이 꺼짐"
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+교수님 요구:  "타이머가 동작하는 동안에는 모드 0·1·2의 조명을 계속 유지"
+현재 코드:   mode_select == 3일 때 조명이 꺼짐
+
+현재 main.c의 메인 루프:
+
+for (;;) {
+    switch (mode_select) {
+        case 0: do_mode_auto();    ← CDS 센서 작동
+        case 1: do_mode_manual();  ← 가변저항 작동
+        case 2: do_mode_custom();  ← 고정 밝기
+        case 3: do_mode_timer();   ← LED OFF! ❌
+    }
+}
+
+문제: 타이머를 설정하면 (mode_select = 3)
+      조명 모드 0, 1, 2가 모두 중단됨!
+
+[개선 방법]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+옵션 A: 조명 모드와 타이머를 분리 (권장!)
+
+main.c 상단에 추가:
+
+volatile uint8_t light_mode = 0;      // 현재 조명 모드 (0, 1, 2)
+volatile uint8_t timer_enabled = 0;   // 타이머 활성화 여부
+
+메인 루프 수정:
+
+for (;;) {
+    // 1단계: 조명 모드 (항상 실행)
+    switch (light_mode) {
+        case 0: do_mode_auto();
+        case 1: do_mode_manual();
+        case 2: do_mode_custom();
+    }
+    
+    // 2단계: 타이머 활성화 시 추가 처리
+    if (timer_enabled) {
+        if (timer_expired) {
+            FTM0_CH1_PWM(0);       // LED OFF
+            timer_enabled = 0;     // 타이머 종료
+            timer_running = 0;
+        }
+        // 타이머가 실행 중이면 조명은 계속 유지됨! ✓
+    }
+}
+
+버튼 처리 (button_interrupt_handler에서):
+
+if (button_short_press) {
+    light_mode = (light_mode + 1) % 3;  // 모드 0→1→2→0 순환
+}
+
+if (button_long_press) {
+    timer_enabled = !timer_enabled;     // 타이머 토글
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+❌ 문제 3️⃣: 가변저항/버튼으로 "타이머 시간 설정" 미구현
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+교수님 요구:  "버튼 또는 포텐쇼미터로 타이머 시간 설정"
+              "최대 60분"
+              "7-SEGMENT에 설정값 표시"
+
+현재 코드:   timer_start(seconds)만 있고, 입력 방법 없음
+
+[개선 방법]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+mode_3_timer.c에 추가:
+
+static uint8_t timer_setting = 0;  // 0: 설정 모드, 1: 실행 모드
+
+void do_mode_timer(void) {
+    if (timer_setting == 0) {
+        // 타이머 시간 설정 단계
+        uint16_t pot_value = read_pot_sensor();  // 가변저항 읽기
+        uint32_t minutes = (pot_value * 60) / 4095;  // 0~60분
+        
+        // 7-SEGMENT에 분 단위 표시
+        display_timer_countdown(minutes * 60);
+        
+        // 버튼 누르면 타이머 시작
+        if (button_pressed) {
+            timer_start(minutes * 60);  // 초 단위로 변환
+            timer_setting = 1;
+        }
+    } else {
+        // 타이머 실행 단계
+        if (timer_expired) {
+            timer_setting = 0;  // 다시 설정 모드로
+            FTM0_CH1_PWM(0);    // LED OFF
+        }
+    }
+}
+
+또는 간단하게:
+
+void do_mode_timer(void) {
+    // 현재 가변저항으로 시간 설정 (실시간)
+    uint16_t pot_value = read_pot_sensor();
+    uint32_t minutes = (pot_value * 60) / 4095;
+    
+    // 7-SEGMENT 표시
+    display_timer_countdown(minutes * 60);
+    
+    if (timer_running && timer_expired) {
+        FTM0_CH1_PWM(0);  // 시간 종료 → LED OFF
+        timer_running = 0;
+    }
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+🎯 화요일 최소 수정사항 (이 3가지만!)
+
+1️⃣ timer_tick() 수정
+   → 1분 단위로 감소하도록 변경
+
+2️⃣ main.c의 메인 루프 수정
+   → 조명 모드와 타이머 분리 (병렬 처리)
+
+3️⃣ 가변저항/버튼으로 타이머 시간 입력받기
+   → do_mode_timer()에 로직 추가
+
+이 3가지만 해도 교수님 요구사항에 100% 부합!
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+추가: 7-SEGMENT LED와 버튼은?
+
+7-SEGMENT:
+  → 하드웨어 연결 후 GPIO 제어 함수 구현
+  → 함수 프레임워크는 이미 있음 (display_mode, display_timer_countdown)
+
+버튼:
+  → PTC11에 GPIO 인터럽트 설정
+  → button_interrupt_handler() 구현
+  → 또는 메인 루프에서 버튼 상태 폴링
+
+이런 부분들은 화요일에 보드를 만지며 하면 됨!
+
+
+════════════════════════════════════════════════════════════════════════════════

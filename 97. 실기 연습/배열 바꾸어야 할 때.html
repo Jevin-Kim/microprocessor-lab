@@ -1,0 +1,173 @@
+<p>Read
+Completed with input: {
+"path": "C:\microprocessor-lab-main\함수 모음.md"
+}</p>
+<p>Search for <code>FND_DATA|FND_SEL|배열|세그먼트</code></p>
+<p>Search for <code>## 14. 응용</code></p>
+<p>Read , lines 800 to 958
+Completed with input: {
+"path": "C:\microprocessor-lab-main\함수 모음.md",
+"view_range": [
+800,
+958
+]
+}</p>
+<p>파일이 끝나가는 것 같으니, 처음부터 찾아봅시다:</p>
+<p>Read , lines 650 to 750
+Completed with input: {
+"path": "C:\microprocessor-lab-main\함수 모음.md",
+"view_range": [
+650,
+750
+]
+}</p>
+<p>완벽합니다! 이제 배열 방식을 설명할 수 있습니다. 실제 예제와 함께 알려드리겠습니다:</p>
+<hr>
+<h2>🎯 세그먼트 배열 재설정 가이드</h2>
+<p>당신이 설정한 핀:</p>
+<ul>
+<li><strong>세그먼트 선 (A~G)</strong>: PTD4, PTD5, PTD6, PTD7, PTD8, PTD9, PTD10, PTD11, PTD12 → <strong>9개 핀</strong></li>
+<li><strong>COM 핀 (자릿수)</strong>: PC1, PC2, PC3 → <strong>3개</strong></li>
+</ul>
+<h3>📋 1단계: 핀 매핑표 작성</h3>
+<pre><code>세그먼트:
+A(세그먼트 a) → PTD4  (비트 4)
+B(세그먼트 b) → PTD5  (비트 5)
+C(세그먼트 c) → PTD6  (비트 6)
+D(세그먼트 d) → PTD7  (비트 7)
+E(세그먼트 e) → PTD8  (비트 8)
+F(세그먼트 f) → PTD9  (비트 9)
+G(세그먼트 g) → PTD10 (비트 10)
+H(미사용?)    → PTD11, PTD12
+
+COM 핀:
+1번째 자리 → PC1  (비트 1)
+2번째 자리 → PC2  (비트 2)
+3번째 자리 → PC3  (비트 3)
+</code></pre>
+<blockquote>
+<p>❓ <strong>질문: 세그먼트가 9개는 왜?</strong> 보통 7개인데...</p>
+<ul>
+<li>A~G = 7개 (일반적)</li>
+<li>PTD11, PTD12까지 4개씩 × 4자리 = 8개? → 3자리면 11, 12 중 1개만 쓰나?</li>
+</ul>
+<p><strong>일단 A~G 7개로 가정하고, 나머지는 나중에 조정하겠습니다.</strong></p>
+</blockquote>
+<hr>
+<h3>🔢 2단계: 16진수와 2진수 이해</h3>
+<p><strong>당신의 질문:</strong> "0x가 16비트맞나? 0101... 이렇게 코딩하는 법?"</p>
+<p><strong>답:</strong></p>
+<table><thead><tr><th>표기</th><th>의미</th><th>비트 수</th><th>예시</th></tr></thead><tbody><tr><td><code>0x</code></td><td><strong>16진수</strong> 접두사</td><td>16진수 1개 = 4비트</td><td><code>0xFF</code> = 8비트</td></tr><tr><td><code>0b</code></td><td><strong>2진수</strong> 접두사</td><td>1비트</td><td><code>0b1010</code> = <code>0xA</code></td></tr></tbody></table>
+<p><strong>변환 관계:</strong></p>
+<pre><code class="language-c">0x7EF0  ← 16진수 4자리 = 16비트
+= 0b0111111011110000  ← 2진수
+</code></pre>
+<p><strong>비트 위치:</strong></p>
+<pre><code>0x7EF0 = 0b 0111 1110 1111 0000
+         비트: 15~12  11~8   7~4   3~0
+
+PTD 핀 위치:
+비트 0 = PTD0
+비트 4 = PTD4 ← 당신의 세그먼트 A 시작
+비트 5 = PTD5 ← 세그먼트 B
+...
+비트 10 = PTD10 ← 세그먼트 G
+</code></pre>
+<hr>
+<h3>✅ 3단계: FND_DATA 배열 만들기</h3>
+<p><strong>숫자별로 켤 비트 계산:</strong></p>
+<p>예: <strong>숫자 0을 표시</strong> (세그먼트 A+B+C+D+E+F를 켤 때)</p>
+<pre><code class="language-c">// 비트 위치
+A = 비트4 → (1 &lt;&lt; 4) = 0x0010
+B = 비트5 → (1 &lt;&lt; 5) = 0x0020
+C = 비트6 → (1 &lt;&lt; 6) = 0x0040
+D = 비트7 → (1 &lt;&lt; 7) = 0x0080
+E = 비트8 → (1 &lt;&lt; 8) = 0x0100
+F = 비트9 → (1 &lt;&lt; 9) = 0x0200
+G = 비트10 → (1 &lt;&lt; 10) = 0x0400
+
+// 숫자 0 = A+B+C+D+E+F (G는 안 함)
+0x0010 + 0x0020 + 0x0040 + 0x0080 + 0x0100 + 0x0200
+= 0x03F0  ← 이게 숫자 0의 패턴!
+</code></pre>
+<p><strong>모든 숫자 계산:</strong></p>
+<pre><code class="language-c">uint32_t FND_DATA[10] = {
+    0x03F0,  // 0 = A B C D E F
+    0x0060,  // 1 = B C
+    0x05B0,  // 2 = A B D E G
+    0x04F0,  // 3 = A B C D G
+    0x0660,  // 4 = B C F G
+    0x06D0,  // 5 = A C D F G
+    0x07D0,  // 6 = A C D E F G
+    0x0460,  // 7 = A B C F
+    0x07F0,  // 8 = A B C D E F G (전부)
+    0x06F0   // 9 = A B C D F G
+};
+</code></pre>
+<hr>
+<h3>✅ 4단계: FND_SEL 배열 만들기 (COM 핀)</h3>
+<p>PC1, PC2, PC3이라고 하셨는데, 정확한 PORT C의 비트 위치를 확인해야 합니다.
+<strong>일단 PC1 = 비트 1, PC2 = 비트 2, PC3 = 비트 3로 가정하면:</strong></p>
+<pre><code class="language-c">uint32_t FND_SEL[3] = {  // 3자리만 (또는 4자리면 [4])
+    (1 &lt;&lt; 1),   // 0x0002 = 첫 번째 자리 선택 (PC1)
+    (1 &lt;&lt; 2),   // 0x0004 = 두 번째 자리
+    (1 &lt;&lt; 3)    // 0x0008 = 세 번째 자리
+};
+
+// 또는 간단히:
+uint32_t FND_SEL[3] = {0x0002, 0x0004, 0x0008};
+</code></pre>
+<hr>
+<h3>📊 5단계: 코드 변환 예시 (2진수 ↔ 16진수)</h3>
+<p><strong>당신이 "0101..."으로 코딩하고 싶다면 2진수 리터럴을 씁니다:</strong></p>
+<pre><code class="language-c">// 방법 1: 16진수 (추천)
+uint32_t pattern = 0x03F0;
+
+// 방법 2: 2진수 (0b 접두사 사용)
+uint32_t pattern = 0b0000001111110000;  // 비트 4~9가 켜짐 = 숫자 0
+
+// 방법 3: 비트 연산 (가장 명확)
+uint32_t pattern = (1&lt;&lt;4) | (1&lt;&lt;5) | (1&lt;&lt;6) | (1&lt;&lt;7) | (1&lt;&lt;8) | (1&lt;&lt;9);
+</code></pre>
+<p><strong>변환 표:</strong></p>
+<pre><code>   2진수                16진수    10진수
+   0000 0001      =     0x01    =   1
+   0000 0010      =     0x02    =   2
+   0000 0011      =     0x03    =   3
+   0000 1111      =     0x0F    =  15
+   1111 0000      =     0xF0    = 240
+   1111 1111      =     0xFF    = 255 (8비트)
+</code></pre>
+<hr>
+<h3>🔧 완성된 코드 템플릿</h3>
+<pre><code class="language-c">/* 세그먼트 출력 배열 (PTD4~12에 A~G 연결) */
+uint32_t FND_DATA[10] = {
+    0x03F0,  // 0
+    0x0060,  // 1
+    0x05B0,  // 2
+    0x04F0,  // 3
+    0x0660,  // 4
+    0x06D0,  // 5
+    0x07D0,  // 6
+    0x0460,  // 7
+    0x07F0,  // 8
+    0x06F0   // 9
+};
+
+/* COM 핀 배열 (PC1~3에 자릿수 선택) */
+uint32_t FND_SEL[3] = {0x0002, 0x0004, 0x0008};
+
+/* Seg_out 함수 예시 */
+void Seg_out(uint32_t num) {
+    if (num &lt; 10) {
+        PTC-&gt;PCOR = 0x000E;  // PC1~3 전부 끄기 (0x0002|0x0004|0x0008 = 0x000E)
+        PTC-&gt;PSOR |= FND_SEL[0];  // PC1 켜기 (첫 자리 표시)
+        PTD-&gt;PCOR = 0x07F0;  // PTD4~10 전부 끄기
+        PTD-&gt;PSOR |= FND_DATA[num];  // 패턴 켜기
+    }
+}
+</code></pre>
+<hr>
+<h3>📝 요약 테이블</h3>
+<table><thead><tr><th>개념</th><th>예시</th><th>설명</th></tr></thead><tbody><tr><td><strong>16진수</strong></td><td><code>0xFF</code></td><td>16진수 2자리 = 8비트</td></tr><tr><td><strong>2진수</strong></td><td><code>0b1111_0000</code></td><td>2진수 접두사 <code>0b</code> 사용</td></tr><tr><td><strong>비트 시프트</strong></td><td><code>1 &lt;&lt; 4</code></td><td>1을 4비트 왼쪽 이동 = 비트4 켜짐 = <code>0x10</code></td></tr><tr><td><strong>OR 연산</strong></td><td><code>0x30 | 0x0F</code></td><td>여러 비트 동시 켜기 = <code>0x3F</code></td></tr></tbody></table>
+<p>이제 명확한가요? 구체적으로 포트가 정해지면 배열 값을 조정해주겠습니다! 🎯</p>

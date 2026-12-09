@@ -1,0 +1,252 @@
+🎯 모듈화 개선: common.h 제거 완료
+
+📋 작업 내용
+================================================================================
+
+✅ common.h 파일 삭제
+   - 각 mode 파일이 독립적으로 필요한 함수를 포함하도록 변경
+
+✅ 각 mode 파일에 필요한 함수 추가
+   - mode_0_auto.c: CdS 센서 읽기 + 역함수 변환 + PWM 제어
+   - mode_1_manual.c: 가변저항 읽기 + 선형 변환 + PWM 제어
+   - mode_2_custom.c: PWM 제어 + 밝기 조절
+   - mode_3_timer.c: 타이머 제어 + PWM 제어
+
+✅ 각 mode 파일에 핀 초기화 함수 추가
+   - mode_0_auto.c: PORT_init_mode0(), FTM_init_mode0()
+   - 나머지 모드: 필요시 추가 가능
+
+
+📂 파일 구조 변경
+================================================================================
+
+[변경 전]
+mode_0_auto.c   ──┐
+mode_1_manual.c  ├──> common.h (헤더 의존)
+mode_2_custom.c  │
+mode_3_timer.c  ──┘
+
+[변경 후]  ✓ 직관적!
+mode_0_auto.c    (독립적, CdS 센서 + 역함수 + PWM 포함)
+mode_1_manual.c  (독립적, 가변저항 + 선형 변환 + PWM 포함)
+mode_2_custom.c  (독립적, 고정 밝기 + PWM 포함)
+mode_3_timer.c   (독립적, 타이머 + PWM 포함)
+
+
+🔍 각 mode 파일의 로직 분석
+================================================================================
+
+📌 mode_0_auto.c (자동 모드)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+포함된 함수:
+  ✓ do_mode_auto()           : 메인 로직 (센서 읽기 → 역함수 변환 → PWM 적용)
+  ✓ read_cds_sensor()        : CdS 센서 ADC 채널 13 읽기
+  ✓ adc_to_pwm_duty()        : ADC → PWM 선형 변환
+  ✓ adc_inverse_pwm()        : ADC → PWM 역함수 변환 (밝음→어두운 조명)
+  ✓ FTM0_CH1_PWM()           : PWM 듀티 설정
+  ✓ PORT_init_mode0()        : PORTD 초기화
+  ✓ FTM_init_mode0()         : FTM0 PWM 초기화
+
+동작 흐름:
+  1. CdS 센서에서 ADC 값 읽기 (0-4095)
+  2. 역함수로 변환: 센서값 ↑ → 듀티 ↓ (밝으면 LED 어두움)
+  3. FTM0 PWM 출력으로 LED 밝기 제어
+
+
+📌 mode_1_manual.c (수동 모드)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+포함된 함수:
+  ✓ do_mode_manual()         : 메인 로직 (센서 읽기 → 선형 변환 → PWM 적용)
+  ✓ read_pot_sensor()        : 가변저항 ADC 채널 12 읽기
+  ✓ adc_to_pwm_duty()        : ADC → PWM 선형 변환
+  ✓ FTM0_CH1_PWM()           : PWM 듀티 설정
+
+동작 흐름:
+  1. 가변저항에서 ADC 값 읽기 (0-4095)
+  2. 선형 변환: 가변저항 ↑ → 듀티 ↑ (가변저항 조정에 직접 반응)
+  3. FTM0 PWM 출력으로 LED 밝기 제어
+
+
+📌 mode_2_custom.c (사용자정의 모드)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+포함된 함수:
+  ✓ do_mode_custom()         : 메인 로직 (고정 밝기 설정)
+  ✓ set_custom_brightness()  : 밝기 조절 (선택사항)
+  ✓ FTM0_CH1_PWM()           : PWM 듀티 설정
+
+동작 흐름:
+  1. CUSTOM_BRIGHTNESS (기본 50%, 4000)로 고정
+  2. 센서 입력 무시, 항상 같은 밝기 유지
+  3. 필요시 set_custom_brightness()로 밝기 조절 가능
+
+
+📌 mode_3_timer.c (타이머 모드)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+포함된 함수:
+  ✓ do_mode_timer()          : 메인 로직 (타이머 상태 체크)
+  ✓ timer_start()            : 타이머 시작
+  ✓ timer_stop()             : 타이머 중지
+  ✓ timer_tick()             : 1초마다 카운트다운 (인터럽트 콜백)
+  ✓ timer_get_remaining()    : 남은 시간 조회
+  ✓ timer_is_running()       : 타이머 상태 조회
+  ✓ FTM0_CH1_PWM()           : PWM 듀티 설정
+
+동작 흐름:
+  1. timer_start(300) 호출 → 5분 카운트다운 시작
+  2. LPIT0 1초 주기 인터럽트에서 timer_tick() 호출
+  3. timer_tick()에서 timer_remaining-- 실행
+  4. timer_remaining == 0 → timer_expired = 1 (종료 신호)
+  5. do_mode_timer()에서 expired 확인 → LED OFF + 부저 울림
+
+
+💡 직관적 이해를 위한 비교
+================================================================================
+
+[공통 함수]
+모든 mode에서 사용:
+  - FTM0_CH1_PWM(duty)        : LED 밝기 제어
+  - 각 모드별 센서 읽기 함수
+  - 각 모드별 변환 함수
+
+[mode별 독립성]
+  mode_0: CdS 센서 + 역함수
+  mode_1: 가변저항 + 선형 함수
+  mode_2: 고정값 + 별도 센서 없음
+  mode_3: 타이머 + 카운트다운
+
+→ 각 mode가 자기 역할만 명확하게 처리!
+
+
+🔧 Keil µVision 프로젝트 설정
+================================================================================
+
+Source Group에 추가할 파일:
+  ✓ main.c                (메인 루프, 함수 프로토타입 선언)
+  ✓ init.c                (시스템 초기화)
+  ✓ mode_0_auto.c         (자동 모드 전체 로직)
+  ✓ mode_1_manual.c       (수동 모드 전체 로직)
+  ✓ mode_2_custom.c       (사용자정의 모드 전체 로직)
+  ✓ mode_3_timer.c        (타이머 모드 전체 로직)
+  ✓ ADC.c                 (ADC 라이브러리)
+  ✓ clocks_and_modes.c    (클록 초기화)
+
+제외할 파일:
+  ✗ common.h              (삭제됨)
+  ✗ common.c              (더 이상 필요 없음)
+
+
+📊 코드 흐름도
+================================================================================
+
+main()
+  ├─ system_init()
+  │   ├─ WDOG_disable()
+  │   ├─ SOSC_init_8MHz()
+  │   ├─ SPLL_init_160MHz()
+  │   ├─ NormalRUNmode_80MHz()
+  │   ├─ PORT_init()          (일반적인 포트 초기화)
+  │   ├─ FTM_init()           (일반적인 PWM 초기화)
+  │   ├─ ADC_init_channels()
+  │   ├─ NVIC_init_IRQs()
+  │   └─ LPIT0_init()
+  │
+  ├─ for (;;) 무한 루프
+  │   │
+  │   ├─ mode_select == 0?
+  │   │  └─ do_mode_auto()
+  │   │     ├─ read_cds_sensor()      (ADC 채널 13 읽기)
+  │   │     ├─ adc_inverse_pwm()      (역함수 변환)
+  │   │     └─ FTM0_CH1_PWM(duty)     (PWM 적용)
+  │   │
+  │   ├─ mode_select == 1?
+  │   │  └─ do_mode_manual()
+  │   │     ├─ read_pot_sensor()      (ADC 채널 12 읽기)
+  │   │     ├─ adc_to_pwm_duty()      (선형 변환)
+  │   │     └─ FTM0_CH1_PWM(duty)     (PWM 적용)
+  │   │
+  │   ├─ mode_select == 2?
+  │   │  └─ do_mode_custom()
+  │   │     ├─ CUSTOM_BRIGHTNESS = 4000 (고정값)
+  │   │     └─ FTM0_CH1_PWM(4000)     (PWM 적용)
+  │   │
+  │   └─ mode_select == 3?
+  │      └─ do_mode_timer()
+  │         ├─ timer_running 확인
+  │         ├─ timer_expired 확인
+  │         └─ FTM0_CH1_PWM(0 또는 4000) (LED 제어)
+  │
+  └─ LPIT0_Ch0_IRQHandler (1초마다)
+     └─ timer_tick()      (카운트다운)
+
+
+✅ 개선 사항 체크리스트
+================================================================================
+
+[구조]
+✓ common.h 삭제 (헤더 의존성 제거)
+✓ 각 mode 파일이 독립적으로 로직 포함
+✓ 직관적 코드 분석 가능
+
+[초기화]
+✓ 핀 초기화 함수 추가 (PORT_init_mode0, FTM_init_mode0)
+✓ 각 mode별 필요한 함수만 포함
+
+[함수]
+✓ 센서 읽기 함수 (read_cds_sensor, read_pot_sensor)
+✓ ADC-PWM 변환 함수 (adc_to_pwm_duty, adc_inverse_pwm)
+✓ PWM 제어 함수 (FTM0_CH1_PWM)
+✓ 타이머 함수 (timer_start, timer_tick 등)
+
+[문서화]
+✓ 각 함수마다 상세한 한글 주석
+✓ 동작 원리 설명
+✓ 입출력 범위 명시
+
+
+🎓 학습 포인트
+================================================================================
+
+이제 각 mode 파일을 보면 한눈에 이해됩니다:
+
+1️⃣ mode_0_auto.c 를 열면:
+   - CdS 센서에서 어떻게 읽는지
+   - 역함수 변환이 어떻게 작동하는지
+   - LED가 어떻게 제어되는지
+   모두 한 파일에 명확하게 보입니다!
+
+2️⃣ mode_1_manual.c 를 열면:
+   - 가변저항에서 어떻게 읽는지
+   - 선형 변환이 어떻게 작동하는지
+   - LED가 어떻게 제어되는지
+   모두 한 파일에 명확하게 보입니다!
+
+→ "흩어진 함수 찾아다니기" 필요 없음!
+→ "한 파일 = 한 모드의 완전한 로직"
+
+
+⚡ main.c에서 각 mode 호출
+================================================================================
+
+main()의 무한 루프:
+
+for (;;) {
+    switch (mode_select) {
+        case 0: do_mode_auto();    // mode_0_auto.c의 함수
+        case 1: do_mode_manual();  // mode_1_manual.c의 함수
+        case 2: do_mode_custom();  // mode_2_custom.c의 함수
+        case 3: do_mode_timer();   // mode_3_timer.c의 함수
+    }
+}
+
+매우 간단하고 직관적입니다!
+
+
+================================================================================
+작성일: 2024-12-08
+상태: ✅ 모듈화 개선 완료
+     각 mode 파일이 완전히 독립적 + 직관적
+================================================================================
