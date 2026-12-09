@@ -1,0 +1,694 @@
+<html><head><style> body {
+    color: black;
+ }
+ </style></head><body><h1 id="-led-">스마트 LED 조명 시스템 - 종합 설명서</h1>
+<h2 id="-">📋 목차</h2>
+<ol>
+<li><a href="#프로젝트-개요">프로젝트 개요</a></li>
+<li><a href="#시스템-구조">시스템 구조</a></li>
+<li><a href="#핸드웨어-핀-할당">핸드웨어 핀 할당</a></li>
+<li><a href="#모듈별-상세-설명">모듈별 상세 설명</a></li>
+<li><a href="#동작-모드">동작 모드</a></li>
+<li><a href="#함수-레퍼런스">함수 레퍼런스</a></li>
+</ol>
+<hr>
+<h2 id="-">프로젝ㅁ트 개요</h2>
+<p><strong>이름</strong>: 자동/수동/타이머 설정이 가능한 스마트 LED 조명</p>
+<p><strong>목표</strong>: CdS 센서, 가변저항, 푸시 버튼 등의 입력 장치를 활용하여 PWM 출력 제어를 통해 LED 조명의 밝기를 조절하고, 타이머 설정을 통해 LED 조명을 끄는 기능 구현</p>
+<p><strong>개발 기간</strong>: 2024년 11월 23일 ~ 12월 12일</p>
+<p><strong>최종 제출</strong>: PDF 보고서 + MP4 동영상</p>
+<hr>
+<h2 id="-">시스템 구조</h2>
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│                      메인 프로그램 (<span class="hljs-selector-tag">main</span><span class="hljs-selector-class">.c</span>)                   │
+│          <span class="hljs-selector-tag">-</span> 시스템 초기화                                       │
+│          <span class="hljs-selector-tag">-</span> 메인 루프 (100<span class="hljs-selector-tag">ms</span> 주기)                              │
+│          <span class="hljs-selector-tag">-</span> 타이머 체크, 디스플레이 업데이트                      │
+└────────────────┬────────────────────────────────────────────┘
+                 │
+     ┌───────────┼───────────┬──────────┬──────────┐
+     ▼           ▼           ▼          ▼          ▼
+┌────────┐ ┌──────────┐ ┌────────┐ ┌──────┐ ┌───────┐
+│모드관리 │ │<span class="hljs-selector-tag">LED</span>제어  │ │센서처리│ │디스플│ │타이머 │
+│        │ │(<span class="hljs-selector-tag">PWM</span>)   │ │(<span class="hljs-selector-tag">ADC</span>)  │ │레이 │ │(<span class="hljs-selector-tag">LPIT</span>)│
+└────────┘ └──────────┘ └────────┘ └──────┘ └───────┘
+     │           │           │          │       │
+┌────────────────────────────────────────────────────┐
+│          인터럽트 핸들러 (<span class="hljs-selector-tag">interrupt_handlers</span><span class="hljs-selector-class">.c</span>)       │
+│     <span class="hljs-selector-tag">-</span> <span class="hljs-selector-tag">LPIT0_Ch1_IRQHandler</span> (타이머 1초 주기)        │
+│     <span class="hljs-selector-tag">-</span> <span class="hljs-selector-tag">PORTC_IRQHandler</span> (버튼 누름)                  │
+└────────────────────────────────────────────────────┘
+</code></pre><hr>
+<h2 id="-">핸드웨어 핀 할당</h2>
+<table>
+<thead>
+<tr>
+<th>기능</th>
+<th>포트</th>
+<th>핀</th>
+<th>대체 기능</th>
+<th>목적</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LED 밝기</td>
+<td>PORTC</td>
+<td>0</td>
+<td>TPM2_CH0</td>
+<td>PWM 출력</td>
+</tr>
+<tr>
+<td>버튼</td>
+<td>PORTC</td>
+<td>11</td>
+<td>GPIO</td>
+<td>모드 변경 인터럽트</td>
+</tr>
+<tr>
+<td>부저</td>
+<td>PORTC</td>
+<td>16</td>
+<td>GPIO</td>
+<td>알람 신호 출력</td>
+</tr>
+<tr>
+<td>CdS 센서</td>
+<td>ADC</td>
+<td>채널 13</td>
+<td>-</td>
+<td>조도 센서 입력</td>
+</tr>
+<tr>
+<td>가변저항</td>
+<td>ADC</td>
+<td>채널 12</td>
+<td>-</td>
+<td>수동 제어 입력</td>
+</tr>
+<tr>
+<td>7-SEG A</td>
+<td>PORTD</td>
+<td>1</td>
+<td>GPIO</td>
+<td>세그먼트 A</td>
+</tr>
+<tr>
+<td>7-SEG B</td>
+<td>PORTD</td>
+<td>2</td>
+<td>GPIO</td>
+<td>세그먼트 B</td>
+</tr>
+<tr>
+<td>7-SEG C</td>
+<td>PORTD</td>
+<td>3</td>
+<td>GPIO</td>
+<td>세그먼트 C</td>
+</tr>
+<tr>
+<td>7-SEG D</td>
+<td>PORTD</td>
+<td>4</td>
+<td>GPIO</td>
+<td>세그먼트 D</td>
+</tr>
+<tr>
+<td>7-SEG E</td>
+<td>PORTD</td>
+<td>5</td>
+<td>GPIO</td>
+<td>세그먼트 E</td>
+</tr>
+<tr>
+<td>7-SEG F</td>
+<td>PORTD</td>
+<td>6</td>
+<td>GPIO</td>
+<td>세그먼트 F</td>
+</tr>
+<tr>
+<td>7-SEG G</td>
+<td>PORTD</td>
+<td>7</td>
+<td>GPIO</td>
+<td>세그먼트 G</td>
+</tr>
+<tr>
+<td>7-SEG D1</td>
+<td>PORTD</td>
+<td>8</td>
+<td>GPIO</td>
+<td>자릿수 1 선택</td>
+</tr>
+<tr>
+<td>7-SEG D2</td>
+<td>PORTD</td>
+<td>9</td>
+<td>GPIO</td>
+<td>자릿수 2 선택</td>
+</tr>
+<tr>
+<td>7-SEG D3</td>
+<td>PORTD</td>
+<td>10</td>
+<td>GPIO</td>
+<td>자릿수 3 선택</td>
+</tr>
+<tr>
+<td>7-SEG D4</td>
+<td>PORTD</td>
+<td>11</td>
+<td>GPIO</td>
+<td>자릿수 4 선택</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-">모듈별 상세 설명</h2>
+<h3 id="1-main-c-">1. main.c - 메인 프로그램</h3>
+<p><strong>역할</strong>: 시스템 초기화, 메인 루프 구현, 모드 업데이트 및 타이머 체크</p>
+<p><strong>초기화 순서</strong>:</p>
+<ol>
+<li>워치독 비활성화</li>
+<li>시스템 클록 설정 (80 MHz)</li>
+<li>ADC, LED, 센서, 디스플레이, 타이머, 버튼, 부저 초기화</li>
+<li>모드 관리자 초기화</li>
+<li>버튼 인터럽트 활성화</li>
+</ol>
+<p><strong>메인 루프 (while(1) 반복)</strong>:</p>
+<pre><code>주기 <span class="hljs-number">1</span>: ~<span class="hljs-number">100</span>ms마다
+  └─ 버튼 누름 확인 → 모드 변경
+  └─ 현재 모드 업데이트 <span class="hljs-comment">(센서 읽기, 밝기 조절)</span>
+
+주기 <span class="hljs-number">2</span>: ~<span class="hljs-number">20</span>ms마다
+  └─ <span class="hljs-number">7</span>-세그먼트 디스플레이 업데이트 <span class="hljs-comment">(멀티플렉싱)</span>
+  └─ 타이머 모드: 남은 시간 표시
+  └─ 다른 모드: 현재 모드 번호 표시
+
+주기 <span class="hljs-number">3</span>: ~<span class="hljs-number">1</span>초마다
+  └─ 타이머 만료 확인
+  └─ 만료 시: 부저 울림 <span class="hljs-comment">(500ms, 3회)</span> → LED 소등
+</code></pre><hr>
+<h3 id="2-mode_manager-c-h-">2. mode_manager.c/h - 모드 관리자</h3>
+<p><strong>역할</strong>: 4가지 동작 모드의 상태 관리 및 모드 간 전환</p>
+<p><strong>모드 정의</strong>:</p>
+<pre><code class="lang-c">typedef <span class="hljs-class"><span class="hljs-keyword">enum</span> {</span>
+    MODE_AUTO = <span class="hljs-number">0</span>,      <span class="hljs-regexp">//</span> 자동 모드: CdS 센서 제어
+    MODE_MANUAL = <span class="hljs-number">1</span>,    <span class="hljs-regexp">//</span> 수동 모드: 가변저항 제어
+    MODE_CUSTOM = <span class="hljs-number">2</span>,    <span class="hljs-regexp">//</span> 사용자정의: 고정 밝기
+    MODE_TIMER = <span class="hljs-number">3</span>      /<span class="hljs-regexp">/ 타이머: 카운트다운 후 소등
+} mode_t;</span>
+</code></pre>
+<p><strong>상태 구조</strong>:</p>
+<pre><code class="lang-c"><span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span> {
+    <span class="hljs-keyword">mode_t</span> current_mode;           <span class="hljs-comment">// 현재 활성 모드</span>
+    <span class="hljs-keyword">uint8_t</span> brightness_auto;       <span class="hljs-comment">// 자동 모드 밝기 (0-100)</span>
+    <span class="hljs-keyword">uint8_t</span> brightness_manual;     <span class="hljs-comment">// 수동 모드 밝기 (0-100)</span>
+    <span class="hljs-keyword">uint8_t</span> brightness_custom;     <span class="hljs-comment">// 사용자정의/타이머 밝기 (0-100)</span>
+    <span class="hljs-keyword">uint8_t</span> timer_minutes;         <span class="hljs-comment">// 타이머 설정값 (분)</span>
+    <span class="hljs-keyword">uint8_t</span> led_on;                <span class="hljs-comment">// LED 온/오프 플래그</span>
+} <span class="hljs-keyword">mode_state_t</span>;
+</code></pre>
+<p><strong>주요 함수 흐름</strong>:</p>
+<ul>
+<li><code>mode_manager_next_mode()</code>: 버튼 누름 시 호출 → (MODE_0 → MODE_1 → MODE_2 → MODE_3 → MODE_0)</li>
+<li><code>mode_manager_update()</code>: 각 모드별 센서 읽기 및 밝기 조절</li>
+<li><code>mode_manager_set_mode()</code>: 직접 모드 설정 (타이머 모드 시작/종료)</li>
+</ul>
+<hr>
+<h2 id="-">동작 모드</h2>
+<h3 id="-0-auto-">모드 0: 자동 (AUTO)</h3>
+<pre><code>주변이 밝음  → CdS 센서 <span class="hljs-keyword">ADC </span>↑ → 조명 어두워짐
+주변이 어두움 → CdS 센서 <span class="hljs-keyword">ADC </span>↓ → 조명 밝아짐
+</code></pre><ul>
+<li><strong>사용처</strong>: 주변 조도에 따라 자동으로 조정되는 환경 (사무실, 거실)</li>
+<li><strong>제어</strong>: CdS 센서 값으로 역함수 계산</li>
+</ul>
+<h3 id="-1-manual-">모드 1: 수동 (MANUAL)</h3>
+<pre><code>가변저항 조정 → 사용자가 원하는 밝기로 직접 제어
+</code></pre><ul>
+<li><strong>사용처</strong>: 사용자가 원하는 밝기로 수동 조절 필요한 경우</li>
+<li><strong>제어</strong>: 가변저항 ADC 값으로 선형 계산</li>
+</ul>
+<h3 id="-2-custom-">모드 2: 사용자정의 (CUSTOM)</h3>
+<pre><code>고정된 밝기를 유지 (기본값 <span class="hljs-number">75</span><span class="hljs-comment">%)</span>
+</code></pre><ul>
+<li><strong>사용처</strong>: 일정한 밝기 유지가 필요한 경우</li>
+<li><strong>제어</strong>: 프리셋 값 사용 (brightness_custom)</li>
+</ul>
+<h3 id="-3-timer-">모드 3: 타이머 (TIMER)</h3>
+<pre><code>설정된 시간<span class="hljs-comment">(분)</span>만큼 조명 유지 → 시간 경과 → 부저 울림 → LED 소등
+</code></pre><ul>
+<li><strong>사용처</strong>: 일정 시간만 조명을 켜고 자동으로 끄고 싶을 때</li>
+<li><strong>표시</strong>: 7-세그먼트에 남은 시간을 분 단위로 표시</li>
+<li><strong>만료</strong>: 부저 500ms × 3회 울린 후 LED 소등</li>
+</ul>
+<hr>
+<h2 id="-">함수 레퍼런스</h2>
+<h3 id="main-c-">main.c - 메인 프로그램</h3>
+<h4 id="void-wdog_disable-void-">void WDOG_disable(void)</h4>
+<ul>
+<li><strong>역할</strong>: 워치독 타이머 비활성화</li>
+<li><strong>호출</strong>: <code>system_init()</code> 시작 시</li>
+<li><strong>설정 값</strong>:<ul>
+<li>CNT: 0xD928C520 (언락 시퀀스)</li>
+<li>TOVAL: 0x0000FFFF (최대 타임아웃)</li>
+<li>CS: 0x00002100 (워치독 비활성화)</li>
+</ul>
+</li>
+</ul>
+<h4 id="void-system_init-void-">void system_init(void)</h4>
+<ul>
+<li><strong>역할</strong>: 시스템 전체 초기화</li>
+<li><strong>초기화 순서</strong>:<ol>
+<li><code>WDOG_disable()</code> - 워치독 비활성화</li>
+<li><code>SOSC_init_8MHz()</code> - 8MHz 오실레이터</li>
+<li><code>SPLL_init_160MHz()</code> - SPLL 160MHz</li>
+<li><code>NormalRUNmode_80MHz()</code> - 클록 설정 (80MHz)</li>
+<li><code>ADC_init()</code> - ADC 초기화</li>
+<li><code>LED_init()</code> - LED PWM 초기화</li>
+<li><code>sensor_init()</code> - 센서 초기화</li>
+<li><code>display_init()</code> - 디스플레이 초기화</li>
+<li><code>timer_init()</code> - 타이머 초기화</li>
+<li><code>button_init()</code> - 버튼 초기화</li>
+<li><code>buzzer_init()</code> - 부저 초기화</li>
+<li><code>mode_manager_init()</code> - 모드 관리자 초기화</li>
+<li><code>button_enable_interrupt()</code> - 버튼 인터럽트 활성화</li>
+</ol>
+</li>
+</ul>
+<h4 id="int-main-void-">int main(void)</h4>
+<ul>
+<li><strong>역할</strong>: 메인 루프 실행</li>
+<li><strong>루프 주기</strong>:<ul>
+<li><strong>~100ms</strong>: 버튼 체크, 모드 업데이트</li>
+<li><strong>~20ms</strong>: 디스플레이 업데이트</li>
+<li><strong>~1s</strong>: 타이머 만료 체크</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="mode_manager-c-h-">mode_manager.c/h - 모드 관리자</h3>
+<h4 id="void-mode_manager_init-void-">void mode_manager_init(void)</h4>
+<ul>
+<li><strong>역할</strong>: 모드 관리자 초기화</li>
+<li><strong>기본값</strong>: MODE_AUTO, brightness_auto = 50, led_on = 1</li>
+</ul>
+<h4 id="mode_t-mode_manager_get_current_mode-void-">mode_t mode_manager_get_current_mode(void)</h4>
+<ul>
+<li><strong>반환</strong>: 현재 활성 모드 (0-3)</li>
+<li><strong>사용</strong>: 현재 모드 확인</li>
+</ul>
+<h4 id="void-mode_manager_set_mode-mode_t-new_mode-">void mode_manager_set_mode(mode_t new_mode)</h4>
+<ul>
+<li><strong>역할</strong>: 모드 직접 설정</li>
+<li><strong>기능</strong>:<ul>
+<li>타이머 모드 변경 시 자동으로 타이머 시작/종료</li>
+<li>범위 확인 (MODE_TIMER 초과 시 무시)</li>
+</ul>
+</li>
+</ul>
+<h4 id="void-mode_manager_next_mode-void-">void mode_manager_next_mode(void)</h4>
+<ul>
+<li><strong>역할</strong>: 다음 모드로 순환</li>
+<li><strong>순환</strong>: MODE_AUTO(0) → MODE_MANUAL(1) → MODE_CUSTOM(2) → MODE_TIMER(3) → MODE_AUTO</li>
+<li><strong>호출</strong>: 버튼 누름 시 (main.c에서)</li>
+</ul>
+<h4 id="void-mode_manager_update-void-">void mode_manager_update(void)</h4>
+<ul>
+<li><strong>역할</strong>: 현재 모드에 맞게 센서 읽기 및 LED 밝기 조절</li>
+<li><strong>모드별 동작</strong>:<ul>
+<li><strong>MODE_AUTO</strong>: CdS 센서 읽기 → 역함수 변환 → LED 밝기 설정</li>
+<li><strong>MODE_MANUAL</strong>: 가변저항 읽기 → 선형 변환 → LED 밝기 설정</li>
+<li><strong>MODE_CUSTOM</strong>: 고정 값 사용</li>
+<li><strong>MODE_TIMER</strong>: 프리셋 밝기 사용 (타이머 카운트 중)</li>
+</ul>
+</li>
+</ul>
+<h4 id="void-mode_manager_set_brightness-uint8_t-brightness-">void mode_manager_set_brightness(uint8_t brightness)</h4>
+<ul>
+<li><strong>인자</strong>: brightness (0-100)</li>
+<li><strong>역할</strong>: 사용자정의/타이머 모드 밝기 설정</li>
+<li><strong>범위 체크</strong>: 100 초과 시 100으로 자동 조정</li>
+</ul>
+<h4 id="uint8_t-mode_manager_get_brightness-void-">uint8_t mode_manager_get_brightness(void)</h4>
+<ul>
+<li><strong>반환</strong>: 현재 모드의 밝기 (0-100)</li>
+<li><strong>모드별 반환 값</strong>:<ul>
+<li>MODE_AUTO: brightness_auto</li>
+<li>MODE_MANUAL: brightness_manual</li>
+<li>MODE_CUSTOM/MODE_TIMER: brightness_custom</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="led_control-c-h-led-pwm-">led_control.c/h - LED PWM 제어</h3>
+<h4 id="void-led_init-void-">void LED_init(void)</h4>
+<ul>
+<li><strong>역할</strong>: TPM2 PWM 초기화</li>
+<li><strong>설정</strong>:<ul>
+<li>포트: PORTC0 (TPM2_CH0)</li>
+<li>주기: 20ms (MOD = 12500)</li>
+<li>클록: 625kHz (80MHz / 128)</li>
+<li>초기 밝기: 50%</li>
+</ul>
+</li>
+</ul>
+<h4 id="void-led_set_brightness-uint8_t-duty_cycle-">void LED_set_brightness(uint8_t duty_cycle)</h4>
+<ul>
+<li><strong>인자</strong>: duty_cycle (0-100)</li>
+<li><strong>역할</strong>: PWM 듀티사이클 설정</li>
+<li><strong>계산</strong>: CnV = (MOD × duty_cycle) / 100</li>
+<li><strong>범위</strong>: 100 초과 시 100으로 자동 조정</li>
+</ul>
+<h4 id="void-led_on-void-">void LED_on(void)</h4>
+<ul>
+<li><strong>역할</strong>: LED 최대 밝기로 켜기 (100%)</li>
+<li><strong>내부 호출</strong>: <code>LED_set_brightness(100)</code></li>
+</ul>
+<h4 id="void-led_off-void-">void LED_off(void)</h4>
+<ul>
+<li><strong>역할</strong>: LED 끄기 (0%)</li>
+<li><strong>내부 호출</strong>: <code>LED_set_brightness(0)</code></li>
+</ul>
+<h4 id="uint8_t-led_get_brightness-void-">uint8_t LED_get_brightness(void)</h4>
+<ul>
+<li><strong>반환</strong>: 현재 LED 밝기 (0-100)</li>
+</ul>
+<hr>
+<h3 id="sensor-c-h-">sensor.c/h - 센서 입력</h3>
+<h4 id="void-sensor_init-void-">void sensor_init(void)</h4>
+<ul>
+<li><strong>역할</strong>: 센서 초기화</li>
+<li><strong>기능</strong>: ADC는 이미 초기화되어 있으므로 채널 확인만 수행</li>
+</ul>
+<h4 id="uint16_t-read_cds_sensor-void-">uint16_t read_cds_sensor(void)</h4>
+<ul>
+<li><strong>반환</strong>: CdS 센서 ADC 값 (0-4095)</li>
+<li><strong>채널</strong>: ADC 채널 13</li>
+<li><strong>동작</strong>: <ol>
+<li><code>convertAdcChan(13)</code> - 채널 13 선택</li>
+<li>ADC 변환 대기</li>
+<li>결과 반환</li>
+</ol>
+</li>
+</ul>
+<h4 id="uint16_t-read_potentiometer-void-">uint16_t read_potentiometer(void)</h4>
+<ul>
+<li><strong>반환</strong>: 가변저항 ADC 값 (0-4095)</li>
+<li><strong>채널</strong>: ADC 채널 12</li>
+<li><strong>동작</strong>: CdS 센서와 동일</li>
+</ul>
+<h4 id="uint8_t-adc_to_brightness-uint16_t-adc_value-">uint8_t adc_to_brightness(uint16_t adc_value)</h4>
+<ul>
+<li><strong>인자</strong>: ADC 값 (0-4095)</li>
+<li><strong>반환</strong>: 밝기 (0-100)</li>
+<li><strong>공식</strong>: <code>brightness = (adc_value × 100) / 4095</code></li>
+<li><strong>범위 체크</strong>: 4095 초과 시 4095로 조정</li>
+</ul>
+<h4 id="uint8_t-cds_to_brightness-uint16_t-cds_value-">uint8_t cds_to_brightness(uint16_t cds_value)</h4>
+<ul>
+<li><strong>인자</strong>: CdS 센서 ADC 값</li>
+<li><strong>반환</strong>: 밝기 (0-100)</li>
+<li><strong>공식</strong>: <code>brightness = 100 - ((cds_value × 100) / 4095)</code></li>
+<li><strong>특징</strong>: 역함수 (밝음 → 어두운 조명, 어두움 → 밝은 조명)</li>
+</ul>
+<hr>
+<h3 id="display-c-h-7-">display.c/h - 7-세그먼트 디스플레이</h3>
+<h4 id="void-display_init-void-">void display_init(void)</h4>
+<ul>
+<li><strong>역할</strong>: PORTD 7-세그먼트 초기화</li>
+<li><strong>설정</strong>:<ul>
+<li>PTD1-PTD7: 세그먼트 데이터 (GPIO)</li>
+<li>PTD8-PTD11: 자릿수 선택 (GPIO)</li>
+<li>초기 상태: 모든 세그먼트 OFF</li>
+</ul>
+</li>
+</ul>
+<h4 id="void-display_digit-uint8_t-digit-uint8_t-position-">void display_digit(uint8_t digit, uint8_t position)</h4>
+<ul>
+<li><strong>인자</strong>:<ul>
+<li>digit (0-9): 표시할 숫자</li>
+<li>position (0-3): 자릿수 위치 (D1-D4)</li>
+</ul>
+</li>
+<li><strong>역할</strong>: 특정 자릿수에 숫자 표시</li>
+<li><strong>동작</strong>:<ol>
+<li>모든 자릿수 선택 해제</li>
+<li>세그먼트 데이터 설정 (segment_codes[digit])</li>
+<li>대상 자릿수 선택</li>
+</ol>
+</li>
+</ul>
+<h4 id="void-display_number-uint16_t-number-">void display_number(uint16_t number)</h4>
+<ul>
+<li><strong>인자</strong>: number (0-9999)</li>
+<li><strong>역할</strong>: 4자리 숫자 표시 (멀티플렉싱)</li>
+<li><strong>동작</strong>:<ol>
+<li>각 자릿수 추출</li>
+<li>각 자리를 약 10ms씩 활성화</li>
+<li>약 20ms 주기로 반복</li>
+</ol>
+</li>
+</ul>
+<h4 id="void-display_mode-uint8_t-mode-">void display_mode(uint8_t mode)</h4>
+<ul>
+<li><strong>인자</strong>: mode (0-3)</li>
+<li><strong>역할</strong>: 첫 번째 자리에만 모드 번호 표시</li>
+<li><strong>동작</strong>: 첫 자리만 활성화, 나머지 자리 OFF</li>
+</ul>
+<h4 id="void-display_clear-void-">void display_clear(void)</h4>
+<ul>
+<li><strong>역할</strong>: 모든 세그먼트 및 자릿수 OFF</li>
+<li><strong>동작</strong>: PDOR 비트 1-11 clear, PCOR로 모든 자리 선택 해제</li>
+</ul>
+<hr>
+<h3 id="timer_control-c-h-lpit-">timer_control.c/h - LPIT 타이머</h3>
+<h4 id="void-timer_init-void-">void timer_init(void)</h4>
+<ul>
+<li><strong>역할</strong>: LPIT0 타이머 초기화</li>
+<li><strong>설정</strong>:<ul>
+<li>모듈: LPIT0</li>
+<li>채널: 1</li>
+<li>주기: 1초 (40M 클록 카운트)</li>
+<li>인터럽트: IRQ 49, 우선순위 4</li>
+</ul>
+</li>
+</ul>
+<h4 id="void-timer_start-uint16_t-minutes-">void timer_start(uint16_t minutes)</h4>
+<ul>
+<li><strong>인자</strong>: minutes (1-65535)</li>
+<li><strong>역할</strong>: 카운트다운 타이머 시작</li>
+<li><strong>동작</strong>:<ol>
+<li>총 초 계산: <code>total_seconds = minutes × 60</code></li>
+<li>LPIT0 CH1 타임아웃 설정</li>
+<li>채널 활성화 (인터럽트 시작)</li>
+</ol>
+</li>
+</ul>
+<h4 id="void-timer_stop-void-">void timer_stop(void)</h4>
+<ul>
+<li><strong>역할</strong>: 타이머 중지</li>
+<li><strong>동작</strong>: LPIT CH1 비활성화</li>
+</ul>
+<h4 id="void-timer_pause-void-">void timer_pause(void)</h4>
+<ul>
+<li><strong>역할</strong>: 타이머 일시 정지 (remaining_seconds 유지)</li>
+</ul>
+<h4 id="void-timer_resume-void-">void timer_resume(void)</h4>
+<ul>
+<li><strong>역할</strong>: 일시 정지된 타이머 재개</li>
+</ul>
+<h4 id="timer_state_t-timer_get_state-void-">timer_state_t timer_get_state(void)</h4>
+<ul>
+<li><strong>반환</strong>: 타이머 상태 (TIMER_STOPPED 또는 TIMER_RUNNING)</li>
+</ul>
+<h4 id="uint16_t-timer_get_remaining-void-">uint16_t timer_get_remaining(void)</h4>
+<ul>
+<li><strong>반환</strong>: 남은 시간 (분 단위)</li>
+<li><strong>계산</strong>: <code>remaining_minutes = remaining_seconds / 60</code></li>
+<li><strong>사용</strong>: 7-세그먼트 표시 (display_number())</li>
+</ul>
+<h4 id="uint8_t-timer_is_expired-void-">uint8_t timer_is_expired(void)</h4>
+<ul>
+<li><strong>반환</strong>: 1 (만료), 0 (미만료)</li>
+<li><strong>사용</strong>: main()에서 타이머 만료 감지</li>
+</ul>
+<h4 id="void-timer_clear_flag-void-">void timer_clear_flag(void)</h4>
+<ul>
+<li><strong>역할</strong>: expired_flag 초기화</li>
+<li><strong>호출</strong>: 타이머 만료 처리 후</li>
+</ul>
+<h4 id="void-timer_countdown_handler-void-">void timer_countdown_handler(void)</h4>
+<ul>
+<li><strong>역할</strong>: 1초마다 호출되는 핸들러 (인터럽트 콜백)</li>
+<li><strong>동작</strong>:<ol>
+<li>remaining_seconds 감소</li>
+<li>0 도달 시 expired_flag 설정 및 타이머 중지</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h3 id="button_interrupt-c-h-">button_interrupt.c/h - 버튼 인터럽트</h3>
+<h4 id="void-button_init-void-">void button_init(void)</h4>
+<ul>
+<li><strong>역할</strong>: PORTC11 버튼 초기화</li>
+<li><strong>설정</strong>:<ul>
+<li>포트: PORTC11</li>
+<li>모드: GPIO 입력</li>
+<li>트리거: 하강 엣지 (버튼 누름)</li>
+<li>초기값: 플래그 OFF</li>
+</ul>
+</li>
+</ul>
+<h4 id="void-button_enable_interrupt-void-">void button_enable_interrupt(void)</h4>
+<ul>
+<li><strong>역할</strong>: PORTC11 인터럽트 활성화</li>
+<li><strong>설정</strong>:<ul>
+<li>NVIC 레지스터 설정</li>
+<li>IRQ 78 활성화</li>
+<li>우선순위 4</li>
+</ul>
+</li>
+</ul>
+<h4 id="void-button_disable_interrupt-void-">void button_disable_interrupt(void)</h4>
+<ul>
+<li><strong>역할</strong>: PORTC11 인터럽트 비활성화</li>
+</ul>
+<h4 id="uint8_t-button_get_press_flag-void-">uint8_t button_get_press_flag(void)</h4>
+<ul>
+<li><strong>반환</strong>: 1 (버튼 눌림), 0 (미눌림)</li>
+<li><strong>사용</strong>: main()에서 모드 변경 확인</li>
+</ul>
+<h4 id="void-button_clear_press_flag-void-">void button_clear_press_flag(void)</h4>
+<ul>
+<li><strong>역할</strong>: button_press_flag 초기화</li>
+<li><strong>호출</strong>: 모드 변경 후</li>
+</ul>
+<h4 id="void-button_press_handler-void-">void button_press_handler(void)</h4>
+<ul>
+<li><strong>역할</strong>: 버튼 누름 핸들러 (인터럽트 콜백)</li>
+<li><strong>동작</strong>: button_press_flag = 1 (디바운싱 적용)</li>
+</ul>
+<hr>
+<h3 id="buzzer-c-h-">buzzer.c/h - 부저 제어</h3>
+<h4 id="void-buzzer_init-void-">void buzzer_init(void)</h4>
+<ul>
+<li><strong>역할</strong>: PORTC16 부저 초기화</li>
+<li><strong>설정</strong>:<ul>
+<li>포트: PORTC16</li>
+<li>모드: GPIO 출력</li>
+<li>초기값: OFF</li>
+</ul>
+</li>
+</ul>
+<h4 id="void-buzzer_on-void-">void buzzer_on(void)</h4>
+<ul>
+<li><strong>역할</strong>: 부저 켜기</li>
+<li><strong>동작</strong>: PORTC16 비트 SET</li>
+</ul>
+<h4 id="void-buzzer_off-void-">void buzzer_off(void)</h4>
+<ul>
+<li><strong>역할</strong>: 부저 끄기</li>
+<li><strong>동작</strong>: PORTC16 비트 CLEAR</li>
+</ul>
+<h4 id="void-buzzer_beep-uint16_t-duration_ms-uint8_t-beep_count-">void buzzer_beep(uint16_t duration_ms, uint8_t beep_count)</h4>
+<ul>
+<li><strong>인자</strong>:<ul>
+<li>duration_ms: 각 비프음 지속시간 (밀리초)</li>
+<li>beep_count: 비프음 횟수</li>
+</ul>
+</li>
+<li><strong>역할</strong>: 비프음 패턴 생성</li>
+<li><strong>동작</strong>:<ol>
+<li>beep_count 번 반복</li>
+<li>각 회차: ON duration_ms → OFF duration_ms</li>
+<li>마지막 회차: ON만 (OFF 없음)</li>
+</ol>
+</li>
+<li><strong>예시</strong>: <code>buzzer_beep(500, 3)</code> → 500ms×6 + 500ms = 3.5초</li>
+</ul>
+<h4 id="void-portc_irqhandler-void-">void PORTC_IRQHandler(void)</h4>
+<ul>
+<li><strong>역할</strong>: PORTC 인터럽트 핸들러</li>
+<li><strong>호출</strong>: 버튼(PORTC11) 하강 엣지 감지 시</li>
+<li><strong>동작</strong>:<ol>
+<li>PCR[11]의 ISF(Interrupt Status Flag) 확인</li>
+<li>ISF 초기화 (1 쓰기)</li>
+<li><code>button_press_handler()</code> 호출</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h2 id="-">사용 예시</h2>
+<h3 id="-1-">예시 1: 모드 변경 시나리오</h3>
+<pre><code class="lang-c"><span class="hljs-comment">// main.c의 메인 루프에서:</span>
+<span class="hljs-selector-tag">if</span> (button_get_press_flag())
+{
+    <span class="hljs-selector-tag">mode_manager_next_mode</span>();      <span class="hljs-comment">// MODE_AUTO → MODE_MANUAL</span>
+    <span class="hljs-selector-tag">button_clear_press_flag</span>();     <span class="hljs-comment">// 플래그 초기화</span>
+}
+</code></pre>
+<h3 id="-2-">예시 2: 모드별 동작</h3>
+<pre><code class="lang-c"><span class="hljs-comment">// mode_manager_update() 함수 내:</span>
+
+<span class="hljs-comment">// MODE_AUTO: 센서 반응</span>
+<span class="hljs-keyword">case</span> MODE_AUTO:
+    uint16_t cds_value = read_cds_sensor();      <span class="hljs-comment">// ADC 채널 13 읽기</span>
+    brightness = cds_to_brightness(cds_value);   <span class="hljs-comment">// 역함수 변환</span>
+    LED_set_brightness(brightness);              <span class="hljs-comment">// LED 적용</span>
+
+<span class="hljs-comment">// MODE_TIMER: 타이머 카운트다운</span>
+<span class="hljs-keyword">case</span> MODE_TIMER:
+    <span class="hljs-keyword">if</span> (timer_is_expired())
+    {
+        buzzer_beep(<span class="hljs-number">500</span>, <span class="hljs-number">3</span>);    <span class="hljs-comment">// 500ms × 3회 울림</span>
+        LED_off();              <span class="hljs-comment">// LED 소등</span>
+    }
+</code></pre>
+<h3 id="-3-">예시 3: 타이머 작동</h3>
+<pre><code class="lang-c"><span class="hljs-comment">// 사용자가 MODE_TIMER로 진입하면:</span>
+<span class="hljs-selector-tag">mode_manager_set_mode</span>(MODE_TIMER);
+
+<span class="hljs-comment">// → timer_start(5) 호출 (5분)</span>
+<span class="hljs-comment">//   - remaining_seconds = 300</span>
+<span class="hljs-comment">//   - LPIT CH1 1초 주기 인터럽트 시작</span>
+
+<span class="hljs-comment">// 1초마다:</span>
+<span class="hljs-comment">// LPIT0_Ch1_IRQHandler() → timer_countdown_handler()</span>
+<span class="hljs-comment">//   - remaining_seconds 감소</span>
+<span class="hljs-comment">//   - main()에서 display_number(remaining_seconds/60) 호출</span>
+<span class="hljs-comment">//   - 7-세그먼트에 "00:05" → "00:04" → ... → "00:00" 표시</span>
+
+<span class="hljs-comment">// remaining_seconds == 0일 때:</span>
+<span class="hljs-comment">//   - expired_flag = 1</span>
+<span class="hljs-comment">//   - main()에서 감지 → buzzer_beep(500, 3) → LED_off()</span>
+</code></pre>
+<hr>
+<h2 id="-">트러블슈팅</h2>
+<h3 id="-7-">문제: 7-세그먼트가 깜빡임</h3>
+<ul>
+<li><strong>원인</strong>: 멀티플렉싱 주기가 너무 느림</li>
+<li><strong>해결</strong>: display_update_counter 주기 단축 (약 20ms 목표)</li>
+</ul>
+<h3 id="-cds-">문제: CdS 센서가 제대로 반응하지 않음</h3>
+<ul>
+<li><strong>확인</strong>: ADC 채널 13 연결 확인</li>
+<li><strong>해결</strong>: ADC 보정값 조정 (<code>cds_to_brightness()</code> 함수)</li>
+</ul>
+<h3 id="-">문제: 버튼이 반응하지 않음</h3>
+<ul>
+<li><strong>확인</strong>: PORTC11 연결, IRQC 설정 (하강 엣지)</li>
+<li><strong>해결</strong>: <code>button_enable_interrupt()</code> 호출 확인</li>
+</ul>
+<h3 id="-">문제: 타이머가 정확하지 않음</h3>
+<ul>
+<li><strong>원인</strong>: 클록 주파수 오차</li>
+<li><strong>해결</strong>: 타임아웃 값 미세 조정 (40000000 ± 1%)</li>
+</ul>
+<hr>
+<p><strong>최종 수정일</strong>: 2024년 11월 30일
+<strong>작성자</strong>: Copilot Code Assistant</p>
+</body></html>
